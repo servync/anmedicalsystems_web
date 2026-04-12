@@ -3,20 +3,20 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-surface-container-low border-t border-outline-variant/30 w-full py-16 px-6 lg:px-12 xl:px-24">
+    <footer className="bg-surface-container-low border-t border-outline-variant/30 w-full py-12 md:py-16 px-4 md:px-6 lg:px-12 xl:px-24">
       <div className="max-w-full mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 mb-12 md:mb-20">
           <div className="col-span-1 md:col-span-1">
-            <div className="text-2xl font-bold text-primary mb-8 flex items-center gap-3">
+            <div className="text-2xl font-bold text-primary mb-6 md:mb-8 flex items-center gap-2 md:gap-3 min-w-0">
               <Image
                 src="/logo.png"
                 alt="A.N. Medical Systems Logo"
                 width={200}
                 height={50}
-                className="h-10 w-auto object-contain mix-blend-multiply"
+                className="h-9 md:h-10 w-auto shrink-0 object-contain mix-blend-multiply"
                 sizes="200px"
               />
-              <span className="hidden sm:inline-block">A.N. Medical Systems</span>
+              <span className="text-sm md:text-2xl font-bold tracking-tighter truncate">A.N. Medical Systems</span>
             </div>
             <p className="text-on-surface-variant text-sm leading-relaxed mb-8">Providing high-end diagnostic solutions and medical equipment to healthcare institutions across North India since 2015. Official Samsung Partner.</p>
             <div className="flex gap-4">
@@ -27,23 +27,25 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          <div>
-            <h4 className="font-headline font-bold text-primary mb-8">Company</h4>
-            <ul className="space-y-4 text-sm">
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/about">About Us</Link></li>
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/about">Our Team</Link></li>
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/careers">Careers</Link></li>
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="#">News</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-headline font-bold text-primary mb-8">Products</h4>
-            <ul className="space-y-4 text-sm">
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/products?series=hs">HS Series</Link></li>
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/products?series=rs">RS Series</Link></li>
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/products?series=v">V Series</Link></li>
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/products?series=hera">HERA Series</Link></li>
-            </ul>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-0 items-start md:contents">
+            <div className="min-w-0">
+              <h4 className="font-headline font-bold text-primary mb-6 md:mb-8">Company</h4>
+              <ul className="space-y-4 text-sm">
+                <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/about">About Us</Link></li>
+                <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/about">Our Team</Link></li>
+                <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/careers">Careers</Link></li>
+                <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="#">News</Link></li>
+              </ul>
+            </div>
+            <div className="min-w-0">
+              <h4 className="font-headline font-bold text-primary mb-6 md:mb-8">Products</h4>
+              <ul className="space-y-4 text-sm">
+                <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/products?series=hs">HS Series</Link></li>
+                <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/products?series=rs">RS Series</Link></li>
+                <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/products?series=v">V Series</Link></li>
+                <li><Link className="text-on-surface-variant hover:text-primary transition-colors" href="/products?series=hera">HERA Series</Link></li>
+              </ul>
+            </div>
           </div>
           <div>
             <h4 className="font-headline font-bold text-primary mb-8">Contact</h4>

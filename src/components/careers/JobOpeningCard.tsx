@@ -3,12 +3,12 @@ import { contactJobApplyUrl } from "@/lib/contactApply";
 
 export function JobOpeningCard({ job }: { job: CareerOpening }) {
   return (
-    <div className="group bg-surface-container-lowest p-8 rounded-xl flex flex-col md:flex-row items-center justify-between transition-all border border-transparent hover:border-outline-variant/30">
+    <div className="group bg-surface-container-lowest p-5 md:p-8 rounded-xl flex flex-col md:flex-row items-stretch md:items-center justify-between transition-all border border-transparent hover:border-outline-variant/30">
       <div className="flex-1 mb-6 md:mb-0 w-full md:w-auto">
         <span className="inline-block bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded mb-2 uppercase tracking-tighter">
           {job.category}
         </span>
-        <h3 className="text-2xl font-bold text-primary">{job.title}</h3>
+        <h3 className="text-xl md:text-2xl font-bold text-primary">{job.title}</h3>
         <div className="flex flex-wrap gap-4 mt-2 text-sm text-on-surface-variant">
           <span className="flex items-center gap-1">
             <span className="material-symbols-outlined text-xs">location_on</span>
@@ -33,9 +33,9 @@ export function JobOpeningCard({ job }: { job: CareerOpening }) {
           <p className="mt-4 text-on-surface-variant">{CAREERS_CANDIDATE_NOTE}</p>
         </div>
       </div>
-      <div className="flex items-center gap-8 shrink-0 w-full md:w-auto justify-end">
+      <div className="flex items-stretch md:items-center gap-4 md:gap-8 shrink-0 w-full md:w-auto justify-stretch md:justify-end">
         <a
-          className="bg-primary text-white px-6 py-3 rounded-md font-bold text-sm group-hover:bg-primary-container transition-colors text-center cursor-pointer inline-block"
+          className="bg-primary text-white px-6 py-3 rounded-md font-bold text-sm group-hover:bg-primary-container transition-colors text-center cursor-pointer inline-block w-full md:w-auto"
           href={contactJobApplyUrl(job.title)}
         >
           Apply Now

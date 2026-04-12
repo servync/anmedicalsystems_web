@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { SectionContainer } from "@/components/layout/PageSection";
 import {
   digitalRadiographyCatalog,
   ultrasoundCatalog,
@@ -41,26 +42,26 @@ export default function Products() {
         __html: `
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .carousel-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
-        .carousel-track { display: flex; transition: transform 1.4s cubic-bezier(0.33, 1, 0.68, 1); height: 100%; }
-        .carousel-slide { min-width: 100%; flex-shrink: 0; }
+        .carousel-container { position: relative; width: 100%; max-width: 100%; height: 100%; overflow: hidden; }
+        .carousel-track { display: flex; transition: transform 1.4s cubic-bezier(0.33, 1, 0.68, 1); height: 100%; width: 100%; }
+        .carousel-slide { flex: 0 0 100%; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
         .dot-active { background-color: #003366 !important; width: 1.5rem !important; }
       `}} />
 
       {/* Hero Section with Carousel */}
-      <section className="relative overflow-hidden bg-surface h-auto min-h-[400px] lg:min-h-[500px]">
+      <section className="relative max-w-full overflow-hidden bg-surface h-auto min-h-0 md:min-h-[400px] lg:min-h-[500px]">
         <div className="carousel-container">
           <div className="carousel-track" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
-            <div className="carousel-slide py-12 lg:py-16">
-              <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 z-10">
+            <div className="carousel-slide py-6 md:py-12 lg:py-16">
+              <div className="max-w-[1440px] w-full min-w-0 mx-auto px-4 md:px-12 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 items-center">
+                <div className="lg:col-span-7 z-10 min-w-0 max-w-full">
                   <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold font-label uppercase tracking-wider mb-4">
                     Authorized Samsung Partner
                   </span>
-                  <h1 className="text-4xl lg:text-6xl font-extrabold text-primary font-headline tracking-tight leading-tight mb-6">
-                    Precision Redefined: <br />Samsung Ultrasound
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-extrabold text-primary font-headline tracking-tight leading-snug mb-3 md:mb-6 break-words">
+                    Precision Redefined: <span className="hidden md:inline"><br /></span>Samsung Ultrasound
                   </h1>
-                  <p className="text-lg text-on-surface-variant max-w-2xl leading-relaxed mb-8">
+                  <p className="text-sm md:text-lg text-on-surface-variant max-w-2xl leading-relaxed mb-5 md:mb-8 break-words">
                     Elevate clinical confidence with Samsung&apos;s pioneering imaging architecture. From high-end diagnostic suites to efficient mobile solutions, we deliver the gold standard in medical visualization.
                   </p>
                   <div className="flex flex-wrap gap-4">
@@ -74,14 +75,14 @@ export default function Products() {
                     </a>
                   </div>
                 </div>
-                <div className="lg:col-span-5 relative">
-                  <div className="aspect-square rounded-3xl overflow-hidden shadow-2xl bg-[#f0f2f5] p-8 lg:p-12 relative">
+                <div className="lg:col-span-5 relative min-w-0 max-w-full flex justify-center md:block">
+                  <div className="relative w-full max-w-[260px] h-40 sm:max-w-[280px] sm:h-44 md:max-w-none md:h-auto md:aspect-square rounded-2xl md:rounded-3xl overflow-hidden shadow-xl md:shadow-2xl bg-[#f0f2f5] p-2 md:p-8 lg:p-12">
                     <Image
-                      className="object-contain mix-blend-darken hover:scale-105 transition-transform duration-700"
+                      className="object-contain object-center mix-blend-darken hover:scale-105 transition-transform duration-700"
                       src="/images/products/v8.png"
                       alt="Samsung Ultrasound Equipment"
                       fill
-                      sizes="(max-width: 1024px) 90vw, 38vw"
+                      sizes="(max-width: 767px) 280px, (max-width: 1024px) 40vw, 38vw"
                       priority
                     />
                   </div>
@@ -89,16 +90,16 @@ export default function Products() {
               </div>
             </div>
 
-            <div className="carousel-slide py-12 lg:py-16">
-              <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 z-10">
+            <div className="carousel-slide py-6 md:py-12 lg:py-16">
+              <div className="max-w-[1440px] w-full min-w-0 mx-auto px-4 md:px-12 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 items-center">
+                <div className="lg:col-span-7 z-10 min-w-0 max-w-full">
                   <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold font-label uppercase tracking-wider mb-4">
                     Innovation in Radiography
                   </span>
-                  <h2 className="text-4xl lg:text-6xl font-extrabold text-primary font-headline tracking-tight leading-tight mb-6">
-                    Smart Workflow: <br />Digital Radiography
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-extrabold text-primary font-headline tracking-tight leading-snug mb-3 md:mb-6 break-words">
+                    Smart Workflow: <span className="hidden md:inline"><br /></span>Digital Radiography
                   </h2>
-                  <p className="text-lg text-on-surface-variant max-w-2xl leading-relaxed mb-8">
+                  <p className="text-sm md:text-lg text-on-surface-variant max-w-2xl leading-relaxed mb-5 md:mb-8 break-words">
                     Experience the future of DR with Samsung’s advanced S-Vue™ imaging engine. Faster patient throughput and reduced dose without compromising diagnostic accuracy.
                   </p>
                   <div className="flex flex-wrap gap-4">
@@ -112,14 +113,14 @@ export default function Products() {
                     </a>
                   </div>
                 </div>
-                <div className="lg:col-span-5 relative">
-                  <div className="aspect-square rounded-3xl overflow-hidden shadow-2xl bg-[#f0f2f5] p-8 lg:p-12 relative">
+                <div className="lg:col-span-5 relative min-w-0 max-w-full flex justify-center md:block">
+                  <div className="relative w-full max-w-[260px] h-40 sm:max-w-[280px] sm:h-44 md:max-w-none md:h-auto md:aspect-square rounded-2xl md:rounded-3xl overflow-hidden shadow-xl md:shadow-2xl bg-[#f0f2f5] p-2 md:p-8 lg:p-12">
                     <Image
-                      className="object-contain mix-blend-darken hover:scale-105 transition-transform duration-700"
+                      className="object-contain object-center mix-blend-darken hover:scale-105 transition-transform duration-700"
                       src="/images/products/gc85.png"
                       alt="Samsung Digital Radiography System"
                       fill
-                      sizes="(max-width: 1024px) 90vw, 38vw"
+                      sizes="(max-width: 767px) 280px, (max-width: 1024px) 40vw, 38vw"
                     />
                   </div>
                 </div>
@@ -128,7 +129,7 @@ export default function Products() {
           </div>
 
           {/* Indicators */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+          <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-20">
             <button className={`w-3 h-3 rounded-full bg-outline-variant/50 transition-all duration-300 cursor-pointer ${currentSlide === 0 ? 'dot-active' : ''}`} onClick={() => setCurrentSlide(0)}></button>
             <button className={`w-3 h-3 rounded-full bg-outline-variant/50 transition-all duration-300 cursor-pointer ${currentSlide === 1 ? 'dot-active' : ''}`} onClick={() => setCurrentSlide(1)}></button>
           </div>
@@ -154,12 +155,12 @@ export default function Products() {
       />
 
       {/* Why Choose Samsung Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="py-12 md:py-20 bg-white">
+        <SectionContainer>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
             <div>
               <span className="text-xs font-extrabold tracking-[0.2em] text-primary uppercase mb-3 block">Why Choose Samsung</span>
-              <h2 className="text-4xl font-extrabold text-primary font-headline tracking-tight mb-6">Global Leader in Medical Imaging</h2>
+              <h2 className="text-2xl md:text-4xl font-extrabold text-primary font-headline tracking-tight mb-4 md:mb-6">Global Leader in Medical Imaging</h2>
               <p className="text-on-surface-variant text-base leading-relaxed mb-8">
                 Samsung Healthcare combines cutting-edge technology with user-centric design to deliver exceptional diagnostic imaging solutions trusted by healthcare professionals worldwide.
               </p>
@@ -182,35 +183,35 @@ export default function Products() {
                 </li>
               </ul>
             </div>
-            <div className="bg-surface-container-low rounded-3xl p-8 lg:p-12 border border-outline-variant/10">
-              <div className="text-center mb-8">
-                <div className="text-6xl font-extrabold text-primary mb-2">#1</div>
+            <div className="bg-surface-container-low rounded-3xl p-5 md:p-8 lg:p-12 border border-outline-variant/10">
+              <div className="text-center mb-6 md:mb-8">
+                <div className="text-4xl md:text-6xl font-extrabold text-primary mb-2">#1</div>
                 <div className="text-sm font-bold text-on-surface-variant">Samsung Partner in North India</div>
               </div>
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div className="bg-white p-4 rounded-xl shadow-sm">
+              <div className="grid grid-cols-3 gap-2 md:gap-4 text-center">
+                <div className="bg-white p-3 md:p-4 rounded-xl shadow-sm">
                   <div className="text-2xl font-extrabold text-primary">800+</div>
                   <div className="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mt-1">Installations</div>
                 </div>
-                <div className="bg-white p-4 rounded-xl shadow-sm">
+                <div className="bg-white p-3 md:p-4 rounded-xl shadow-sm">
                   <div className="text-2xl font-extrabold text-primary">9+</div>
                   <div className="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mt-1">Years</div>
                 </div>
-                <div className="bg-white p-4 rounded-xl shadow-sm">
+                <div className="bg-white p-3 md:p-4 rounded-xl shadow-sm">
                   <div className="text-2xl font-extrabold text-primary">35+</div>
                   <div className="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mt-1">Team</div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </SectionContainer>
       </section>
 
       {/* Need More Information? Section */}
-      <section className="py-20 bg-surface">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-extrabold text-primary font-headline mb-4">Need More Information?</h2>
-          <p className="text-on-surface-variant text-base mb-10">Contact us for product demonstrations, pricing details, and technical specifications</p>
+      <section className="py-12 md:py-20 bg-surface">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-primary font-headline mb-3 md:mb-4">Need More Information?</h2>
+          <p className="text-on-surface-variant text-sm md:text-base mb-8 md:mb-10">Contact us for product demonstrations, pricing details, and technical specifications</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <button onClick={() => window.location.href = '/contact'} className="bg-primary text-white px-8 py-4 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-primary-container transition-all group cursor-pointer">
               Contact Us

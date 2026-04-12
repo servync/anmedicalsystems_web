@@ -45,7 +45,7 @@ export default function RootLayout({
       </head>
       <body className="bg-background text-on-surface font-body selection:bg-primary/20">
         <Header />
-        <main className="mt-20">
+        <main className="mt-20 min-w-0 max-w-full flex-1 overflow-x-clip">
           {children}
         </main>
         <Footer />

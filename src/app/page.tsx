@@ -1,6 +1,11 @@
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
+import { SeriesFeatureCard } from '@/components/home/SeriesFeatureCard';
+import { PageSection, SectionContainer, sectionY } from '@/components/layout/PageSection';
+import { IconFeatureColumn } from '@/components/ui/IconFeatureColumn';
+import { IconTextCard } from '@/components/ui/IconTextCard';
+import { cn } from '@/lib/cn';
 
 const Gallery = dynamic(() => import('@/components/Gallery/Gallery'), {
   loading: () => (
@@ -11,30 +16,35 @@ const Gallery = dynamic(() => import('@/components/Gallery/Gallery'), {
 export default function Home() {
   return (
     <>
-      {/* Section 1 (Hero): Modified Height & Integrated Stats */}
-      <section className="grad-l-to-r">
-        <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20 pt-12 pb-16 md:pt-16 md:pb-20">
-          <div className="grid md:grid-cols-2 items-center gap-12 mb-16">
-            <div className="z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 text-primary font-label text-sm font-bold tracking-wider uppercase mb-6">
+      <PageSection className="grad-l-to-r">
+        <SectionContainer className="pt-10 pb-12 md:pt-16 md:pb-20">
+          <div className="mb-10 grid items-center gap-8 md:mb-16 md:gap-12 md:grid-cols-2">
+            <div className="z-10 min-w-0">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary/5 px-4 py-2 font-label text-sm font-bold uppercase tracking-wider text-primary md:mb-6">
                 Since 2015
               </div>
-              <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary leading-[1.1] mb-6">
+              <h1 className="mb-5 font-headline text-3xl font-extrabold leading-[1.1] text-primary md:mb-6 md:text-5xl lg:text-6xl">
                 Trusted Medical Equipment Distribution Partner
               </h1>
-              <p className="text-on-surface-variant text-base md:text-lg max-w-xl mb-8 leading-relaxed">
+              <p className="mb-6 max-w-xl text-base leading-relaxed text-on-surface-variant md:mb-8 md:text-lg">
                 We provide cutting-edge diagnostic solutions and premium medical equipment to healthcare institutions across North India, ensuring precision and reliability in every clinical setting.
               </p>
-              <div className="flex flex-wrap gap-4 mb-8">
-                <Link href="/products" className="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-base hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer inline-block">
+              <div className="mb-8 flex flex-wrap gap-3 md:gap-4">
+                <Link
+                  href="/products"
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-3 text-base font-bold text-on-primary transition-all hover:-translate-y-1 hover:shadow-lg"
+                >
                   Explore Products
                 </Link>
-                <Link href="/contact" className="bg-white/50 backdrop-blur-sm border border-slate-200 text-primary px-6 py-3 rounded-xl font-bold text-base hover:bg-white hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer inline-block">
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white/50 px-6 py-3 text-base font-bold text-primary backdrop-blur-sm transition-all hover:-translate-y-1 hover:bg-white hover:shadow-md"
+                >
                   Contact Us
                 </Link>
               </div>
             </div>
-            <div className="relative aspect-video md:aspect-square lg:aspect-[4/3] rounded-3xl shadow-xl overflow-hidden">
+            <div className="relative aspect-video min-w-0 overflow-hidden rounded-2xl shadow-xl md:aspect-square md:rounded-3xl lg:aspect-[4/3]">
               <Image
                 src="/images/home-hero.jpg"
                 alt="Professional healthcare worker operating a modern diagnostic ultrasound system"
@@ -46,204 +56,201 @@ export default function Home() {
               />
             </div>
           </div>
-          {/* Integrated Statistics Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center pt-8 border-t border-primary/10">
+          <div className="grid grid-cols-2 gap-3 border-t border-primary/10 pt-6 text-center md:grid-cols-4 md:gap-8 md:pt-8">
             <div>
-              <div className="font-headline text-3xl font-extrabold text-primary mb-1">9+</div>
-              <div className="text-on-surface-variant font-label text-[10px] uppercase tracking-widest font-semibold">Years of Excellence</div>
+              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">9+</div>
+              <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
+                Years of Excellence
+              </div>
             </div>
             <div>
-              <div className="font-headline text-3xl font-extrabold text-primary mb-1">800+</div>
-              <div className="text-on-surface-variant font-label text-[10px] uppercase tracking-widest font-semibold">Healthcare Institutions</div>
+              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">800+</div>
+              <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
+                Healthcare Institutions
+              </div>
             </div>
             <div>
-              <div className="font-headline text-3xl font-extrabold text-primary mb-1">35+</div>
-              <div className="text-on-surface-variant font-label text-[10px] uppercase tracking-widest font-semibold">Dedicated Professionals</div>
+              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">35+</div>
+              <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
+                Dedicated Professionals
+              </div>
             </div>
             <div>
-              <div className="font-headline text-3xl font-extrabold text-primary mb-1">#1</div>
-              <div className="text-on-surface-variant font-label text-[10px] uppercase tracking-widest font-semibold">Samsung Partner</div>
+              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">#1</div>
+              <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
+                Samsung Partner
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </SectionContainer>
+      </PageSection>
 
-      {/* High-Performance Gallery Component */}
       <Gallery />
 
-      {/* Section 2 (Values): Plain white background */}
-      <section className="bg-white py-24 border-b border-slate-50">
-        <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-10 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
-              <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center mb-8">
-                <span className="material-symbols-outlined text-primary" data-icon="visibility">visibility</span>
-              </div>
-              <h3 className="font-headline text-2xl font-bold text-primary mb-4">Our Vision</h3>
-              <p className="text-on-surface-variant leading-relaxed">To establish A.N. Medical Systems as a nationally recognized leader in healthcare technology, known for innovation, trust, and excellence in medical equipment solutions.</p>
-            </div>
-            <div className="bg-white p-10 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
-              <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center mb-8">
-                <span className="material-symbols-outlined text-primary" data-icon="rocket_launch">rocket_launch</span>
-              </div>
-              <h3 className="font-headline text-2xl font-bold text-primary mb-4">Our Mission</h3>
-              <p className="text-on-surface-variant leading-relaxed">To empower healthcare providers with cutting-edge diagnostic technology while maintaining the highest standards of service, integrity, and customer satisfaction</p>
-            </div>
-            <div className="bg-white p-10 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
-              <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center mb-8">
-                <span className="material-symbols-outlined text-primary" data-icon="fitness_center">fitness_center</span>
-              </div>
-              <h3 className="font-headline text-2xl font-bold text-primary mb-4">Our Strength</h3>
-              <p className="text-on-surface-variant leading-relaxed">With a dedicated team of over 35+ professionals and a client base exceeding 800+ institutions, A.N. Medical Systems stands on the pillars of trust, service excellence, and consistent growth</p>
-            </div>
+      <PageSection className={cn('border-b border-slate-50 bg-white', sectionY.compact)}>
+        <SectionContainer>
+          <div className="grid gap-4 md:grid-cols-3 md:gap-8">
+            <IconTextCard
+              icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="visibility">visibility</span>}
+              title="Our Vision"
+            >
+              To establish A.N. Medical Systems as a nationally recognized leader in healthcare technology, known for innovation, trust, and excellence in medical equipment solutions.
+            </IconTextCard>
+            <IconTextCard
+              icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="rocket_launch">rocket_launch</span>}
+              title="Our Mission"
+            >
+              To empower healthcare providers with cutting-edge diagnostic technology while maintaining the highest standards of service, integrity, and customer satisfaction
+            </IconTextCard>
+            <IconTextCard
+              icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="fitness_center">fitness_center</span>}
+              title="Our Strength"
+            >
+              With a dedicated team of over 35+ professionals and a client base exceeding 800+ institutions, A.N. Medical Systems stands on the pillars of trust, service excellence, and consistent growth
+            </IconTextCard>
           </div>
-        </div>
-      </section>
+        </SectionContainer>
+      </PageSection>
 
-      {/* Section 3 (Features/Products): Increased vertical space (py-32) and horizontal prominence */}
-      <section className="grad-r-to-l py-32">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
-            <div className="max-w-2xl">
-              <h2 className="font-headline text-4xl md:text-5xl lg:text-6xl font-bold text-primary mb-8">Premium Samsung Ultrasound &amp; Diagnostic Equipment</h2>
-              <p className="text-on-surface-variant text-xl">Discover the future of diagnostic imaging with Samsung&apos;s industry-leading ultrasound systems.</p>
+      <PageSection className={cn('grad-r-to-l', sectionY.spacious)}>
+        <SectionContainer variant="wideInner">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end md:gap-8">
+            <div className="max-w-2xl min-w-0">
+              <h2 className="mb-6 font-headline text-3xl font-bold text-primary md:mb-8 md:text-5xl lg:text-6xl">
+                Premium Samsung Ultrasound &amp; Diagnostic Equipment
+              </h2>
+              <p className="text-base text-on-surface-variant md:text-xl">
+                Discover the future of diagnostic imaging with Samsung&apos;s industry-leading ultrasound systems.
+              </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-6">
-              <Link href="/products" className="flex items-center gap-2 text-primary font-bold cursor-pointer group hover:opacity-80 transition-opacity">
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
+              <Link
+                href="/products"
+                className="group flex min-h-11 cursor-pointer items-center gap-2 font-bold text-primary transition-opacity hover:opacity-80"
+              >
                 <span>View all products</span>
-                <span className="material-symbols-outlined group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" data-icon="arrow_outward">arrow_outward</span>
+                <span
+                  className="material-symbols-outlined transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                  data-icon="arrow_outward"
+                >
+                  arrow_outward
+                </span>
               </Link>
-              <a href="https://samsunghealthcare.com/en" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-on-surface-variant font-bold cursor-pointer group hover:text-primary transition-colors">
+              <a
+                href="https://samsunghealthcare.com/en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-11 cursor-pointer items-center gap-2 font-bold text-on-surface-variant transition-colors hover:text-primary"
+              >
                 <span>Samsung Healthcare</span>
-                <span className="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+                <span className="material-symbols-outlined text-sm" data-icon="open_in_new">
+                  open_in_new
+                </span>
               </a>
             </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-10">
-            <div className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 group">
-              <div className="aspect-[4/3] overflow-hidden relative">
-                <Image
-                  className="object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
-                  src="/images/home-hs-series.jpg"
-                  alt="Samsung HS Series premium ultrasound machine"
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              </div>
-              <div className="p-10">
-                <h3 className="font-headline text-2xl font-bold text-primary mb-4">HS Series</h3>
-                <p className="text-on-surface-variant mb-10 text-base leading-relaxed">Uncompromising image quality and advanced tools for diverse clinical needs.</p>
-                <Link className="inline-flex flex-row items-center gap-2 text-primary font-bold hover:gap-3 transition-all cursor-pointer" href="/products?series=hs">
-                  Explore Series <span className="material-symbols-outlined text-lg" data-icon="east">east</span>
-                </Link>
-              </div>
-            </div>
-            <div className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 group">
-              <div className="aspect-[4/3] overflow-hidden relative">
-                <Image
-                  className="object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
-                  src="/images/home-rs-series.jpg"
-                  alt="Samsung RS Series high-end diagnostic ultrasound"
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              </div>
-              <div className="p-10">
-                <h3 className="font-headline text-2xl font-bold text-primary mb-4">RS Series</h3>
-                <p className="text-on-surface-variant mb-10 text-base leading-relaxed">Elite diagnostic performance with sophisticated AI-driven analysis features.</p>
-                <Link className="inline-flex flex-row items-center gap-2 text-primary font-bold hover:gap-3 transition-all cursor-pointer" href="/products?series=rs">
-                  Explore Series <span className="material-symbols-outlined text-lg" data-icon="east">east</span>
-                </Link>
-              </div>
-            </div>
-            <div className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 group">
-              <div className="aspect-[4/3] overflow-hidden relative">
-                <Image
-                  className="object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
-                  src="/images/home-v-series.jpg"
-                  alt="Samsung V Series compact ultrasound system"
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              </div>
-              <div className="p-10">
-                <h3 className="font-headline text-2xl font-bold text-primary mb-4">V Series</h3>
-                <p className="text-on-surface-variant mb-10 text-base leading-relaxed">Reliable and efficient ultrasound solutions designed for clinical productivity.</p>
-                <Link className="inline-flex flex-row items-center gap-2 text-primary font-bold hover:gap-3 transition-all cursor-pointer" href="/products?series=v">
-                  Explore Series <span className="material-symbols-outlined text-lg" data-icon="east">east</span>
-                </Link>
-              </div>
-            </div>
+          <div className="grid gap-6 md:grid-cols-3 md:gap-10">
+            <SeriesFeatureCard
+              href="/products?series=hs"
+              imageSrc="/images/home-hs-series.jpg"
+              imageAlt="Samsung HS Series premium ultrasound machine"
+              title="HS Series"
+              description="Uncompromising image quality and advanced tools for diverse clinical needs."
+            />
+            <SeriesFeatureCard
+              href="/products?series=rs"
+              imageSrc="/images/home-rs-series.jpg"
+              imageAlt="Samsung RS Series high-end diagnostic ultrasound"
+              title="RS Series"
+              description="Elite diagnostic performance with sophisticated AI-driven analysis features."
+            />
+            <SeriesFeatureCard
+              href="/products?series=v"
+              imageSrc="/images/home-v-series.jpg"
+              imageAlt="Samsung V Series compact ultrasound system"
+              title="V Series"
+              description="Reliable and efficient ultrasound solutions designed for clinical productivity."
+            />
           </div>
-        </div>
-      </section>
+        </SectionContainer>
+      </PageSection>
 
-      {/* Section 4 (Testimonials/Partners/Services): Plain white background */}
-      <section className="bg-white py-24">
-        <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20">
-          <div className="text-center mb-20">
-            <h2 className="font-headline text-4xl font-bold text-primary mb-6">Complete Service Support For Your Equipment</h2>
-            <div className="w-16 h-1 bg-primary/20 mx-auto rounded-full"></div>
+      <PageSection className={cn('bg-white', sectionY.compact)}>
+        <SectionContainer>
+          <div className="mb-12 text-center md:mb-20">
+            <h2 className="mb-6 font-headline text-3xl font-bold text-primary md:text-4xl">
+              Complete Service Support For Your Equipment
+            </h2>
+            <div className="mx-auto h-1 w-16 rounded-full bg-primary/20" />
           </div>
-          <div className="grid md:grid-cols-3 gap-16 text-center">
-            <div className="group">
-              <div className="w-20 h-20 bg-primary/5 rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:bg-primary/10 transition-colors">
-                <span className="material-symbols-outlined text-primary text-4xl" data-icon="build">build</span>
-              </div>
-              <h3 className="font-headline text-2xl font-bold text-primary mb-4">Installation &amp; Setup</h3>
-              <p className="text-on-surface-variant max-w-xs mx-auto">Expert installation by certified engineers to ensure peak performance from day one.</p>
-            </div>
-            <div className="group">
-              <div className="w-20 h-20 bg-primary/5 rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:bg-primary/10 transition-colors">
-                <span className="material-symbols-outlined text-primary text-4xl" data-icon="history">history</span>
-              </div>
-              <h3 className="font-headline text-2xl font-bold text-primary mb-4">AMC &amp; Maintenance</h3>
-              <p className="text-on-surface-variant max-w-xs mx-auto">Comprehensive annual maintenance contracts for preventive care and rapid repair.</p>
-            </div>
-            <div className="group">
-              <div className="w-20 h-20 bg-primary/5 rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:bg-primary/10 transition-colors">
-                <span className="material-symbols-outlined text-primary text-4xl" data-icon="school">school</span>
-              </div>
-              <h3 className="font-headline text-2xl font-bold text-primary mb-4">Training &amp; Support</h3>
-              <p className="text-on-surface-variant max-w-xs mx-auto">Clinical application training to help your staff master the latest imaging technologies.</p>
-            </div>
+          <div className="grid gap-8 text-center md:grid-cols-3 md:gap-16">
+            <IconFeatureColumn
+              icon={<span className="material-symbols-outlined text-3xl md:text-4xl" data-icon="build">build</span>}
+              title="Installation & Setup"
+            >
+              Expert installation by certified engineers to ensure peak performance from day one.
+            </IconFeatureColumn>
+            <IconFeatureColumn
+              icon={<span className="material-symbols-outlined text-3xl md:text-4xl" data-icon="history">history</span>}
+              title="AMC & Maintenance"
+            >
+              Comprehensive annual maintenance contracts for preventive care and rapid repair.
+            </IconFeatureColumn>
+            <IconFeatureColumn
+              icon={<span className="material-symbols-outlined text-3xl md:text-4xl" data-icon="school">school</span>}
+              title="Training & Support"
+            >
+              Clinical application training to help your staff master the latest imaging technologies.
+            </IconFeatureColumn>
           </div>
-        </div>
-      </section>
+        </SectionContainer>
+      </PageSection>
 
-      {/* Section 5 (CTA/Contact): White to light blue on the right */}
-      <section className="grad-l-to-r py-24 md:py-32">
-        <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20 grid md:grid-cols-2 items-center gap-16">
-          <div>
-            <h2 className="font-headline text-4xl md:text-5xl font-extrabold text-primary mb-8">Ready to Upgrade Your Medical Equipment?</h2>
-            <p className="text-on-surface-variant text-xl mb-12 max-w-xl">Connect with our specialists today for a consultation and discover how we can enhance your clinical outcomes with premium healthcare technology.</p>
-            <div className="space-y-6 mb-12">
-              <div className="flex items-center gap-4">
-                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-primary text-lg" data-icon="check">check</span>
+      <PageSection className={cn('grad-l-to-r', sectionY.spacious)}>
+        <SectionContainer className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+          <div className="min-w-0">
+            <h2 className="mb-6 font-headline text-3xl font-extrabold text-primary md:mb-8 md:text-5xl">
+              Ready to Upgrade Your Medical Equipment?
+            </h2>
+            <p className="mb-8 max-w-xl text-lg text-on-surface-variant md:mb-12 md:text-xl">
+              Connect with our specialists today for a consultation and discover how we can enhance your clinical outcomes with premium healthcare technology.
+            </p>
+            <div className="mb-10 space-y-5 md:mb-12 md:space-y-6">
+              <div className="flex items-center gap-3 md:gap-4">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 md:h-8 md:w-8">
+                  <span className="material-symbols-outlined text-lg text-primary" data-icon="check">
+                    check
+                  </span>
                 </div>
                 <span className="font-medium text-primary">Official Channel Partner of Samsung</span>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-primary text-lg" data-icon="check">check</span>
+              <div className="flex items-center gap-3 md:gap-4">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 md:h-8 md:w-8">
+                  <span className="material-symbols-outlined text-lg text-primary" data-icon="check">
+                    check
+                  </span>
                 </div>
                 <span className="font-medium text-primary">9+ Years of Industry Experience</span>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-primary text-lg" data-icon="check">check</span>
+              <div className="flex items-center gap-3 md:gap-4">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 md:h-8 md:w-8">
+                  <span className="material-symbols-outlined text-lg text-primary" data-icon="check">
+                    check
+                  </span>
                 </div>
                 <span className="font-medium text-primary">Certified Technical Service Network</span>
               </div>
             </div>
-            <Link href="/contact" className="bg-primary text-on-primary px-10 py-5 rounded-xl font-bold text-xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer inline-block text-center">
+            <Link
+              href="/contact"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-primary px-8 py-4 text-center text-lg font-bold text-on-primary transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:w-auto md:px-10 md:py-5 md:text-xl"
+            >
               Contact Us Today
             </Link>
           </div>
-          <div className="relative group">
-            <div className="absolute inset-0 bg-primary/5 rounded-3xl blur-2xl group-hover:bg-primary/10 transition-all"></div>
-            <div className="relative aspect-video rounded-3xl shadow-2xl overflow-hidden">
+          <div className="group relative min-w-0">
+            <div className="absolute inset-0 rounded-2xl bg-primary/5 blur-2xl transition-all group-hover:bg-primary/10 md:rounded-3xl" />
+            <div className="relative aspect-video overflow-hidden rounded-2xl shadow-2xl md:rounded-3xl">
               <Image
                 src="/images/home-probe.jpg"
                 alt="Doctor hand using high-tech ultrasound probe"
@@ -253,8 +260,8 @@ export default function Home() {
               />
             </div>
           </div>
-        </div>
-      </section>
+        </SectionContainer>
+      </PageSection>
     </>
   );
 }

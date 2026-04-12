@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SectionContainer } from "@/components/layout/PageSection";
 import { careersOpenings } from "@/data/careersOpenings";
 import { JobOpeningCard } from "@/components/careers/JobOpeningCard";
 import { contactJobApplyUrl } from "@/lib/contactApply";
@@ -7,7 +8,7 @@ import { contactJobApplyUrl } from "@/lib/contactApply";
 export default function Careers() {
   return (
     <>
-      <section className="relative h-[500px] flex items-center overflow-hidden">
+      <section className="relative min-h-[420px] md:h-[500px] md:min-h-0 py-14 md:py-0 flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/careers_hero.jpg"
@@ -19,16 +20,16 @@ export default function Careers() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-transparent"></div>
         </div>
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20 w-full">
+        <SectionContainer className="relative z-10">
           <div className="max-w-2xl">
-            <span className="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold mb-6 tracking-widest uppercase">Join the Authority</span>
-            <h1 className="text-5xl font-extrabold text-white mb-6 leading-tight tracking-tighter">Innovate the Future of <span className="text-secondary-fixed">Clinical Precision</span></h1>
-            <p className="text-lg text-primary-fixed leading-relaxed mb-8">At <strong>A.N. Medical Systems</strong>, we provide a platform for individuals to grow, learn, and build long-term
+            <span className="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold mb-4 md:mb-6 tracking-widest uppercase">Join the Authority</span>
+            <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-4 md:mb-6 leading-tight tracking-tighter">Innovate the Future of <span className="text-secondary-fixed">Clinical Precision</span></h1>
+            <p className="text-base md:text-lg text-primary-fixed leading-relaxed mb-6 md:mb-8">At <strong>A.N. Medical Systems</strong>, we provide a platform for individuals to grow, learn, and build long-term
 careers. We value dedication, performance, and innovation, offering opportunities across sales,
 service, and administrative roles.</p>
             <div>
               <Link
-                className="bg-white text-primary px-8 py-4 rounded-md font-bold text-sm hover:bg-surface-container-low transition-all inline-flex items-center justify-center cursor-pointer no-underline"
+                className="bg-white text-primary px-8 py-4 rounded-md font-bold text-sm hover:bg-surface-container-low transition-all inline-flex items-center justify-center cursor-pointer no-underline w-full sm:w-auto max-w-xs"
                 href="/careers#openings"
                 scroll
               >
@@ -36,13 +37,13 @@ service, and administrative roles.</p>
               </Link>
             </div>
           </div>
-        </div>
+        </SectionContainer>
       </section>
 
-      <section className="py-24 bg-surface" id="openings">
-        <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20">
-          <div className="mb-12">
-            <h2 className="text-4xl font-bold text-primary mb-4">Open Positions</h2>
+      <section className="py-14 md:py-24 bg-surface" id="openings">
+        <SectionContainer>
+          <div className="mb-8 md:mb-12">
+            <h2 className="text-2xl md:text-4xl font-bold text-primary mb-3 md:mb-4">Open Positions</h2>
             <p className="text-on-surface-variant max-w-2xl">
               Administration and sales roles supporting ultrasound and radiology equipment across Uttar Pradesh.
             </p>
@@ -58,10 +59,10 @@ service, and administrative roles.</p>
               General Application →
             </a>
           </div>
-        </div>
+        </SectionContainer>
       </section>
 
-      <section className="py-24 bg-primary overflow-hidden relative">
+      <section className="py-14 md:py-24 bg-primary overflow-hidden relative">
         <div className="absolute right-0 top-0 w-1/2 h-full opacity-10 pointer-events-none">
           <Image
             src="/images/careers-hero.jpg"
@@ -72,20 +73,20 @@ service, and administrative roles.</p>
             aria-hidden
           />
         </div>
-        <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20 relative z-10">
+        <SectionContainer className="relative z-10">
           <div className="max-w-3xl relative z-20">
-            <h2 className="text-5xl font-extrabold text-white mb-6 leading-tight">Ready to lead the clinical revolution?</h2>
-            <p className="text-primary-fixed text-xl mb-10 opacity-90">Join A.N. Medical Systems and help us redefine reliability. Your expertise is the missing piece of the puzzle.</p>
-            <div className="flex flex-wrap gap-4">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 md:mb-6 leading-tight">Ready to lead the clinical revolution?</h2>
+            <p className="text-primary-fixed text-base md:text-xl mb-8 md:mb-10 opacity-90">Join A.N. Medical Systems and help us redefine reliability. Your expertise is the missing piece of the puzzle.</p>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
               <Link
-                className="bg-secondary-container text-on-secondary-container px-10 py-4 rounded-md font-bold text-lg hover:bg-secondary-fixed transition-all cursor-pointer inline-flex items-center justify-center text-center no-underline min-h-[3.25rem]"
+                className="bg-secondary-container text-on-secondary-container px-8 md:px-10 py-4 rounded-md font-bold text-base md:text-lg hover:bg-secondary-fixed transition-all cursor-pointer inline-flex items-center justify-center text-center no-underline min-h-[3.25rem] w-full sm:w-auto"
                 href={contactJobApplyUrl()}
                 scroll
               >
                 Submit Resume
               </Link>
               <Link
-                className="border border-white/40 text-white px-10 py-4 rounded-md font-bold text-lg hover:bg-white/10 transition-all cursor-pointer inline-flex items-center justify-center text-center no-underline min-h-[3.25rem]"
+                className="border border-white/40 text-white px-8 md:px-10 py-4 rounded-md font-bold text-base md:text-lg hover:bg-white/10 transition-all cursor-pointer inline-flex items-center justify-center text-center no-underline min-h-[3.25rem] w-full sm:w-auto"
                 href="/careers#openings"
                 scroll
               >
@@ -93,7 +94,7 @@ service, and administrative roles.</p>
               </Link>
             </div>
           </div>
-        </div>
+        </SectionContainer>
       </section>
     </>
   );

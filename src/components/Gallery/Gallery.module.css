@@ -90,8 +90,143 @@
   margin-top: 0.5rem;
 }
 
-@media (max-width: 768px) {
-  .itemWrapper {
-    flex: 0 0 300px;
+@media (max-width: 767px) {
+  .gallerySection {
+    padding: 2.5rem 0;
   }
+
+  .titleWrapper {
+    margin-bottom: 2rem;
+    padding-inline: 1rem;
+  }
+
+  .titleWrapper h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .scrollContainer {
+    gap: 1.25rem;
+  }
+
+  .itemWrapper {
+    flex: 0 0 min(280px, 82vw);
+  }
+}
+
+/* —— Mobile carousel (dots + side buttons); markup only rendered on small viewports —— */
+
+.mobileCarousel {
+  position: relative;
+  padding-inline: 2.25rem;
+}
+
+.scrollWrapperMobile {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  /* Center snap: half viewport minus half slide (slide = min(280px, 82vw)) */
+  scroll-padding-inline: calc(50vw - min(140px, 41vw));
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pinch-zoom;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollWrapperMobile::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollContainerMobile {
+  position: relative;
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  padding: 1rem 0;
+}
+
+.itemWrapperMobile {
+  flex: 0 0 min(280px, 82vw);
+  scroll-snap-align: center;
+}
+
+.navBtn {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--color-primary);
+  box-shadow: 0 2px 12px rgb(0 29 61 / 0.12);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease;
+}
+
+.navBtn:hover:not(:disabled) {
+  background: white;
+}
+
+.navBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.navBtn .material-symbols-outlined {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.navBtnLeft {
+  left: 0.125rem;
+}
+
+.navBtnRight {
+  right: 0.125rem;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-inline: 1rem;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 9999px;
+  padding: 0;
+  background: rgb(0 29 61 / 0.2);
+  cursor: pointer;
+  transition:
+    width 0.2s ease,
+    background 0.2s ease;
+}
+
+.dotActive {
+  width: 1.5rem;
+  background: var(--color-primary);
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.navBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

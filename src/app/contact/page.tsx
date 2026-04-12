@@ -23,20 +23,20 @@ function ContactFormFallback() {
 export default function Contact() {
   return (
     <>
-      <section className="relative py-24 px-6 overflow-hidden">
-        <div className="max-w-[1440px] w-full mx-auto flex flex-col md:flex-row items-center gap-16">
-          <div className="md:w-3/5 space-y-6">
+      <section className="relative py-12 md:py-24 px-4 md:px-6 overflow-hidden">
+        <div className="max-w-[1440px] w-full mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16">
+          <div className="md:w-3/5 space-y-5 md:space-y-6 w-full">
             <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-xs font-bold uppercase tracking-widest">
               Connectivity Hub
             </span>
-            <h1 className="text-5xl md:text-7xl font-headline font-extrabold text-primary leading-[1.1] tracking-tight">
-              Precision Service <br/><span className="text-secondary">for Medical Pioneers.</span>
+            <h1 className="text-3xl md:text-7xl font-headline font-extrabold text-primary leading-[1.1] tracking-tight">
+              Precision Service <span className="hidden md:inline"><br /></span><span className="text-secondary">for Medical Pioneers.</span>
             </h1>
-            <p className="text-lg md:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
+            <p className="text-base md:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
               Whether you&apos;re establishing a new facility or upgrading existing infrastructure, our team provides the technical authority you need to excel.
             </p>
           </div>
-          <div className="md:w-2/5 relative">
+          <div className="md:w-2/5 relative w-full max-w-md mx-auto md:max-w-none md:mx-0">
             <div className="w-full aspect-square rounded-full overflow-hidden bg-surface-container-high border-4 border-white shadow-2xl relative">
               <Image
                 className="object-cover"
@@ -47,7 +47,7 @@ export default function Contact() {
                 priority
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 bg-surface-container-lowest p-6 rounded-xl shadow-xl flex items-center gap-4">
+            <div className="mt-4 md:mt-0 md:absolute md:-bottom-6 md:-left-6 bg-surface-container-lowest p-4 md:p-6 rounded-xl shadow-xl flex items-center gap-4 w-full sm:w-auto justify-center md:justify-start">
               <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
                 <span className="material-symbols-outlined">support_agent</span>
               </div>
@@ -60,11 +60,11 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="py-12 px-6">
-        <div className="max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 bg-surface-container-lowest p-8 md:p-12 rounded-xl shadow-sm" id="contact-form">
-            <div className="mb-10">
-              <h2 className="text-3xl font-headline font-bold text-primary mb-2">Send an Inquiry</h2>
+      <section className="py-8 md:py-12 px-4 md:px-6">
+        <div className="max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
+          <div className="lg:col-span-7 bg-surface-container-lowest p-5 md:p-12 rounded-xl shadow-sm" id="contact-form">
+            <div className="mb-6 md:mb-10">
+              <h2 className="text-2xl md:text-3xl font-headline font-bold text-primary mb-2">Send an Inquiry</h2>
               <p className="text-on-surface-variant">Our engineering specialists will respond within 24 business hours.</p>
             </div>
             <Suspense fallback={<ContactFormFallback />}>
@@ -72,8 +72,8 @@ export default function Contact() {
             </Suspense>
           </div>
           
-          <div className="lg:col-span-5 space-y-8">
-            <div className="bg-surface-container-low p-8 rounded-xl">
+          <div className="lg:col-span-5 space-y-6 md:space-y-8">
+            <div className="bg-surface-container-low p-5 md:p-8 rounded-xl">
               <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-secondary shadow-sm mb-6">
                 <span className="material-symbols-outlined">location_on</span>
               </div>
@@ -94,7 +94,7 @@ export default function Contact() {
               </a>
             </div>
             
-            <div className="bg-primary text-white p-8 rounded-xl">
+            <div className="bg-primary text-white p-5 md:p-8 rounded-xl">
               <h3 className="text-xl font-headline font-bold mb-6">Direct Channels</h3>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
@@ -137,16 +137,16 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-surface-container-low">
+      <section className="py-14 md:py-24 px-4 md:px-6 bg-surface-container-low">
         <div className="max-w-[1440px] w-full mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start gap-12">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-8 md:gap-12">
             <div className="md:w-1/3">
-              <h2 className="text-4xl font-headline font-extrabold text-primary mb-6">Common Inquiries</h2>
+              <h2 className="text-2xl md:text-4xl font-headline font-extrabold text-primary mb-4 md:mb-6">Common Inquiries</h2>
               <p className="text-on-surface-variant leading-relaxed">
                 Quick answers to frequently asked logistical questions before you reach out.
               </p>
             </div>
-            <div className="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
               <div className="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-secondary">
                 <h4 className="font-headline font-bold text-primary mb-2">Delivery Times?</h4>
                 <p className="text-sm text-on-surface-variant">Standard clinical equipment typically delivers within 14-21 business days post-verification.</p>
