@@ -126,7 +126,7 @@ export function ProductCatalogSection<T extends string>({
           )}
           <div
             ref={scrollRef}
-            className={`flex flex-nowrap gap-3 md:gap-6 overflow-x-auto overflow-y-hidden hide-scrollbar pb-4 md:pb-6 snap-x snap-mandatory transition-opacity duration-300 min-w-0 touch-pan-x ${showNav ? "md:px-14" : ""}`}
+            className={`flex flex-nowrap gap-3 md:gap-6 overflow-x-auto overflow-y-hidden hide-scrollbar pb-4 md:pb-6 snap-x snap-mandatory transition-opacity duration-300 min-w-0 touch-pan-x touch-pan-y ${showNav ? "md:px-14" : ""}`}
           >
             {items.map((item, idx) => (
               <ProductCatalogCard key={`${active?.id}-${idx}`} item={item} />
