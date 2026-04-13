@@ -65,7 +65,7 @@ export default function Contact() {
           <div className="lg:col-span-7 bg-surface-container-lowest p-5 md:p-12 rounded-xl shadow-sm" id="contact-form">
             <div className="mb-6 md:mb-10">
               <h2 className="text-2xl md:text-3xl font-headline font-bold text-primary mb-2">Send an Inquiry</h2>
-              <p className="text-on-surface-variant">Our engineering specialists will respond within 24 business hours.</p>
+              <p className="text-on-surface-variant">Our engineering specialists will respond within 48 business hours.</p>
             </div>
             <Suspense fallback={<ContactFormFallback />}>
               <ContactForm />
@@ -110,7 +110,12 @@ export default function Contact() {
                   <span className="material-symbols-outlined text-secondary-container">mail</span>
                   <div>
                     <p className="text-xs text-on-primary-container font-label uppercase">Email Us</p>
-                    <a className="font-bold hover:underline break-all cursor-pointer" href="mailto:anmedicalsystems01@gmail.com">
+                    <a
+                      className="font-bold hover:underline break-all cursor-pointer"
+                      href="https://mail.google.com/mail/?view=cm&fs=1&to=anmedicalsystems01@gmail.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       anmedicalsystems01@gmail.com
                     </a>
                   </div>
