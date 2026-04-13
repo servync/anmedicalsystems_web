@@ -65,7 +65,7 @@ export default function Contact() {
           <div className="lg:col-span-7 bg-surface-container-lowest p-5 md:p-12 rounded-xl shadow-sm" id="contact-form">
             <div className="mb-6 md:mb-10">
               <h2 className="text-2xl md:text-3xl font-headline font-bold text-primary mb-2">Send an Inquiry</h2>
-              <p className="text-on-surface-variant">Our engineering specialists will respond within 24 business hours.</p>
+              <p className="text-on-surface-variant">Our engineering specialists will respond within 48 business hours.</p>
             </div>
             <Suspense fallback={<ContactFormFallback />}>
               <ContactForm />
