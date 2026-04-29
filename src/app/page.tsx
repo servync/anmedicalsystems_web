@@ -6,6 +6,7 @@ import { PageSection, SectionContainer, sectionY } from '@/components/layout/Pag
 import { IconFeatureColumn } from '@/components/ui/IconFeatureColumn';
 import { IconTextCard } from '@/components/ui/IconTextCard';
 import { cn } from '@/lib/cn';
+import { COMPANY_NAME } from '@/constants';
 
 const Gallery = dynamic(() => import('@/components/Gallery/Gallery'), {
   loading: () => (
@@ -94,7 +95,7 @@ export default function Home() {
               icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="visibility">visibility</span>}
               title="Our Vision"
             >
-              To establish A.N. Medical Systems as a nationally recognized leader in healthcare technology, known for innovation, trust, and excellence in medical equipment solutions.
+              To establish {COMPANY_NAME} as a nationally recognized leader in healthcare technology, known for innovation, trust, and excellence in medical equipment solutions.
             </IconTextCard>
             <IconTextCard
               icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="rocket_launch">rocket_launch</span>}
@@ -106,7 +107,7 @@ export default function Home() {
               icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="fitness_center">fitness_center</span>}
               title="Our Strength"
             >
-              With a dedicated team of over 35+ professionals and a client base exceeding 800+ institutions, A.N. Medical Systems stands on the pillars of trust, service excellence, and consistent growth
+              With a dedicated team of over 35+ professionals and a client base exceeding 800+ institutions, {COMPANY_NAME} stands on the pillars of trust, service excellence, and consistent growth
             </IconTextCard>
           </div>
         </SectionContainer>

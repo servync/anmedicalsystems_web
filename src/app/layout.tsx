@@ -27,8 +27,10 @@ const inter = Inter({
   adjustFontFallback: true,
 });
 
+import { COMPANY_NAME } from '@/constants';
+
 export const metadata: Metadata = {
-  title: 'A.N. Medical Systems',
+  title: COMPANY_NAME,
   description: 'Trusted Medical Equipment Distribution Partner',
 };
 

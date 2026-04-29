@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { COMPANY_NAME } from "@/constants";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
@@ -44,62 +45,62 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass-header border-b border-outline-variant/30">
       <div className="flex justify-between items-center max-w-full mx-auto px-4 sm:px-6 lg:px-12 xl:px-24 h-20 gap-3">
-          <div className="min-w-0 flex-1 md:flex-none">
-            <Link
-              href="/"
-              className="flex items-center gap-2 sm:gap-3 min-w-0 transition-opacity hover:opacity-80"
-              onClick={() => setMenuOpen(false)}
-            >
-              <Image
-                src="/logo.png"
-                alt=""
-                width={200}
-                height={50}
-                className="h-8 sm:h-10 w-auto shrink-0 object-contain mix-blend-multiply"
-                priority
-                sizes="200px"
-              />
-              <span className="font-bold tracking-tighter text-primary truncate text-sm sm:text-base md:text-2xl">
-                A.N. Medical Systems
-              </span>
-            </Link>
-          </div>
-
-          <nav
-            className="hidden md:flex items-center gap-8 font-label text-sm font-medium"
-            aria-label="Main"
+        <div className="min-w-0 flex-1 md:flex-none">
+          <Link
+            href="/"
+            className="flex items-center gap-2 sm:gap-3 min-w-0 transition-opacity hover:opacity-80"
+            onClick={() => setMenuOpen(false)}
           >
-            {NAV_ITEMS.map(({ href, label }) => (
-              <Link
-                key={href}
-                className={`${isActive(href)} transition-colors`}
-                href={href}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
+            <Image
+              src="/logo.png"
+              alt=""
+              width={200}
+              height={50}
+              className="h-8 sm:h-10 w-auto shrink-0 object-contain mix-blend-multiply"
+              priority
+              sizes="200px"
+            />
+            <span className="font-bold tracking-tighter text-primary truncate text-sm sm:text-base md:text-2xl">
+              {COMPANY_NAME}
+            </span>
+          </Link>
+        </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+        <nav
+          className="hidden md:flex items-center gap-8 font-label text-sm font-medium"
+          aria-label="Main"
+        >
+          {NAV_ITEMS.map(({ href, label }) => (
             <Link
-              href="/contact"
-              className="hidden md:inline-flex bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label text-sm font-semibold hover:opacity-95 hover:shadow-md hover:-translate-y-0.5 transition-all shadow-sm"
+              key={href}
+              className={`${isActive(href)} transition-colors`}
+              href={href}
             >
-              Get a Quote
+              {label}
             </Link>
-            <button
-              type="button"
-              className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg border border-outline-variant/50 text-on-surface hover:bg-surface-container transition-colors"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMenuOpen((o) => !o)}
-            >
-              <span className="material-symbols-outlined text-2xl leading-none">
-                {menuOpen ? "close" : "menu"}
-              </span>
-            </button>
-          </div>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <Link
+            href="/contact"
+            className="hidden md:inline-flex bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label text-sm font-semibold hover:opacity-95 hover:shadow-md hover:-translate-y-0.5 transition-all shadow-sm"
+          >
+            Get a Quote
+          </Link>
+          <button
+            type="button"
+            className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg border border-outline-variant/50 text-on-surface hover:bg-surface-container transition-colors"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <span className="material-symbols-outlined text-2xl leading-none">
+              {menuOpen ? "close" : "menu"}
+            </span>
+          </button>
+        </div>
       </div>
 
       {menuOpen ? (

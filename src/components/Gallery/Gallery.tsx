@@ -9,17 +9,18 @@ import {
   useRef,
   useState,
 } from "react";
+import { COMPANY_NAME } from "@/constants";
 
 const GALLERY_DATA = [
-  { id: 1, src: "/images/gallery/1_gallary.jpg", alt: "A.N. Medical Systems Gallery" },
-  { id: 2, src: "/images/gallery/2_gallary.jpg", alt: "A.N. Medical Systems Gallery" },
-  { id: 3, src: "/images/gallery/3_gallary.jpg", alt: "A.N. Medical Systems Gallery" },
-  { id: 4, src: "/images/gallery/4_gallary.jpg", alt: "A.N. Medical Systems Gallery" },
-  { id: 5, src: "/images/gallery/5_gallary.jpg", alt: "A.N. Medical Systems Gallery" },
-  { id: 6, src: "/images/gallery/6_gallary.jpg", alt: "A.N. Medical Systems Gallery" },
-  { id: 7, src: "/images/gallery/7_gallary.jpg", alt: "A.N. Medical Systems Gallery" },
-  { id: 9, src: "/images/gallery/9_gallary.jpg", alt: "A.N. Medical Systems Gallery" },
-  { id: 10, src: "/images/gallery/10_gallary.jpg", alt: "A.N. Medical Systems Gallery" },
+  { id: 1, src: "/images/gallery/1_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
+  { id: 2, src: "/images/gallery/2_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
+  { id: 3, src: "/images/gallery/3_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
+  { id: 4, src: "/images/gallery/4_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
+  { id: 5, src: "/images/gallery/5_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
+  { id: 6, src: "/images/gallery/6_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
+  { id: 7, src: "/images/gallery/7_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
+  { id: 9, src: "/images/gallery/9_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
+  { id: 10, src: "/images/gallery/10_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
 ];
 
 const MOBILE_MQ = "(max-width: 767px)";

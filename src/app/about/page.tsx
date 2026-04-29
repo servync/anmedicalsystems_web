@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PageSection, SectionContainer, sectionY } from "@/components/layout/PageSection";
 import { IconTextCard } from "@/components/ui/IconTextCard";
 import { cn } from "@/lib/cn";
+import { COMPANY_NAME } from "@/constants";
 
 export default function About() {
   return (
@@ -18,7 +19,7 @@ export default function About() {
               Leading Healthcare Technology <span className="hidden md:inline"><br /></span>Distribution Partner Since 2015
             </h1>
             <div className="space-y-4 text-on-surface-variant text-base md:text-lg leading-relaxed max-w-xl">
-              <p><strong>A.N. Medical Systems</strong> is the premier <strong>authorized distributor</strong> of Samsung Healthcare&apos;s ultrasound and diagnostic imaging systems across North India. We don&apos;t manufacture equipment - we specialize in bringing Samsung&apos;s world-class medical technology to healthcare providers.</p>
+              <p><strong>{COMPANY_NAME}</strong> is the premier <strong>authorized distributor</strong> of Samsung Healthcare&apos;s ultrasound and diagnostic imaging systems across North India. We don&apos;t manufacture equipment - we specialize in bringing Samsung&apos;s world-class medical technology to healthcare providers.</p>
               <p>With <strong>800+ successful installations</strong> across hospitals, clinics, and diagnostic centers in Uttar Pradesh, we&apos;ve built our reputation on reliable distribution, professional installation, and comprehensive after-sales support.</p>
               <p>As Samsung&apos;s <strong>largest distribution partner in North India</strong>, we bridge the gap between advanced medical technology and healthcare providers who need it.</p>
             </div>
@@ -290,7 +291,7 @@ export default function About() {
               <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
-              Follow A.N. Medical Systems on Facebook
+              Follow {COMPANY_NAME} on Facebook
             </a>
           </div>
         </div>
