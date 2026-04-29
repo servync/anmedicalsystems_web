@@ -59,7 +59,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 gap-3 border-t border-primary/10 pt-6 text-center md:grid-cols-4 md:gap-8 md:pt-8">
             <div>
-              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">9+</div>
+              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">11+</div>
               <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
                 Years of Excellence
               </div>
@@ -231,7 +231,7 @@ export default function Home() {
                     check
                   </span>
                 </div>
-                <span className="font-medium text-primary">9+ Years of Industry Experience</span>
+                <span className="font-medium text-primary">11+ Years of Industry Experience</span>
               </div>
               <div className="flex items-center gap-3 md:gap-4">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 md:h-8 md:w-8">

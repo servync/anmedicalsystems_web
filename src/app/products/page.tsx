@@ -194,7 +194,7 @@ export default function Products() {
                   <div className="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mt-1">Installations</div>
                 </div>
                 <div className="bg-white p-3 md:p-4 rounded-xl shadow-sm">
-                  <div className="text-2xl font-extrabold text-primary">9+</div>
+                  <div className="text-2xl font-extrabold text-primary">11+</div>
                   <div className="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mt-1">Years</div>
                 </div>
                 <div className="bg-white p-3 md:p-4 rounded-xl shadow-sm">
