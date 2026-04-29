@@ -28,7 +28,7 @@ export default function Home() {
                 Trusted Medical Equipment Distribution Partner
               </h1>
               <p className="mb-6 max-w-xl text-base leading-relaxed text-on-surface-variant md:mb-8 md:text-lg">
-                We provide cutting-edge diagnostic solutions and premium medical equipment to healthcare institutions across North India, ensuring precision and reliability in every clinical setting.
+                We provide cutting-edge diagnostic solutions and premium medical equipment to healthcare institutions across India, ensuring precision and reliability in every clinical setting.
               </p>
               <div className="mb-8 flex flex-wrap gap-3 md:gap-4">
                 <Link

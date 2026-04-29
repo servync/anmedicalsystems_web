@@ -19,7 +19,7 @@ export default function Footer() {
               />
               <span className="text-sm md:text-2xl font-bold tracking-tighter truncate">{COMPANY_NAME}</span>
             </div>
-            <p className="text-on-surface-variant text-sm leading-relaxed mb-8">Providing high-end diagnostic solutions and medical equipment to healthcare institutions across North India since 2015. Official Samsung Partner.</p>
+            <p className="text-on-surface-variant text-sm leading-relaxed mb-8">Providing high-end diagnostic solutions and medical equipment to healthcare institutions across India since 2015. Official Samsung Partner.</p>
             <div className="flex gap-4">
               <a className="w-10 h-10 bg-white border border-outline-variant/50 shadow-sm flex items-center justify-center rounded-xl hover:bg-primary hover:text-white transition-all" href="https://www.facebook.com/anms01?rdid=Sf9ze4fMnW8UTeDZ&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DrGxt6sfL%2F#" target="_blank" rel="noopener noreferrer">
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
