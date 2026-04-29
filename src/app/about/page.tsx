@@ -18,29 +18,39 @@ export default function About() {
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-headline font-extrabold text-primary tracking-tight leading-tight">
               Leading Healthcare Technology <span className="hidden md:inline"><br /></span>Distribution Partner Since 2015
             </h1>
-            <div className="space-y-4 text-on-surface-variant text-base md:text-lg leading-relaxed max-w-xl">
-              <p><strong>{COMPANY_NAME}</strong> is the premier <strong>authorized distributor</strong> of Samsung Healthcare&apos;s ultrasound and diagnostic imaging systems across India. We don&apos;t manufacture equipment - we specialize in bringing Samsung&apos;s world-class medical technology to healthcare providers.</p>
-              <p>With <strong>800+ successful installations</strong> across hospitals, clinics, and diagnostic centers in Uttar Pradesh, we&apos;ve built our reputation on reliable distribution, professional installation, and comprehensive after-sales support.</p>
-              <p>As Samsung&apos;s <strong>largest distribution partner in India</strong>, we bridge the gap between advanced medical technology and healthcare providers who need it.</p>
+            <div className="space-y-4 text-on-surface-variant text-base md:text-lg leading-relaxed max-w-xl mb-8">
+              <p><strong>{COMPANY_NAME}</strong> is the premier <strong>authorized distributor</strong> of Samsung Healthcare&apos;s ultrasound and diagnostic imaging systems across India. We specialize in bringing Samsung&apos;s world-class medical technology to healthcare providers.</p>
+              <p>With <strong>800+ successful installations</strong>, we&apos;ve built our reputation on reliable distribution, professional installation, and comprehensive after-sales support.</p>
             </div>
-            <div className="grid grid-cols-2 gap-3 md:gap-4 mt-6 md:mt-8">
-              <div className="bg-surface-container-low p-4 md:p-6 rounded-xl border border-outline-variant/10 text-center">
-                <div className="text-3xl font-bold text-primary mb-1">800+</div>
-                <div className="text-xs text-on-surface-variant font-medium">Installations</div>
+            <div className="grid grid-cols-2 gap-4 md:gap-6">
+              <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-outline-variant/15 flex items-center gap-4 hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined">verified</span>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-primary mb-0.5">800+</div>
+                  <div className="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Installations</div>
+                </div>
               </div>
-              <div className="bg-surface-container-low p-4 md:p-6 rounded-xl border border-outline-variant/10 text-center">
-                <div className="text-3xl font-bold text-primary mb-1">35+</div>
-                <div className="text-xs text-on-surface-variant font-medium">Team Members</div>
+              <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-outline-variant/15 flex items-center gap-4 hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined">group</span>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-primary mb-0.5">35+</div>
+                  <div className="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Experts</div>
+                </div>
               </div>
             </div>
           </div>
-          <div className="relative">
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl relative">
+
+          <div className="relative mt-8 lg:mt-0">
+            <div className="aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl relative border-8 border-white">
               <Image
-                src="/images/about-hero.jpg"
+                src="/images/samsung_hero.png"
                 alt="Samsung Medical Technology"
                 fill
-                className="object-cover"
+                className="object-cover hover:scale-105 transition-transform duration-700"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />
