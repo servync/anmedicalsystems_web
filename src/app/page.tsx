@@ -25,10 +25,10 @@ export default function Home() {
                 Since 2015
               </div>
               <h1 className="mb-5 font-headline text-3xl font-extrabold leading-[1.1] text-primary md:mb-6 md:text-5xl lg:text-6xl">
-                Trusted Medical Equipment Distribution Partner
+                Trusted Samsung Medical Equipment Distribution Partner
               </h1>
               <p className="mb-6 max-w-xl text-base leading-relaxed text-on-surface-variant md:mb-8 md:text-lg">
-                We provide cutting-edge diagnostic solutions and premium medical equipment to healthcare institutions across India, ensuring precision and reliability in every clinical setting.
+                We provide cutting-edge Samsung diagnostic solutions and premium medical equipment to healthcare institutions across India, ensuring precision and reliability in every clinical setting.
               </p>
               <div className="mb-8 flex flex-wrap gap-3 md:gap-4">
                 <Link
@@ -47,8 +47,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-video min-w-0 overflow-hidden rounded-2xl shadow-xl md:aspect-square md:rounded-3xl lg:aspect-[4/3]">
               <Image
-                src="/images/home-hero.jpg"
-                alt="Professional healthcare worker operating a modern diagnostic ultrasound system"
+                src="/images/samsung_logo_hero.jpg"
+                alt="Samsung Healthcare Partner Logo"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 42vw"
