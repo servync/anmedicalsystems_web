@@ -6,6 +6,7 @@ import { PageSection, SectionContainer, sectionY } from '@/components/layout/Pag
 import { IconFeatureColumn } from '@/components/ui/IconFeatureColumn';
 import { IconTextCard } from '@/components/ui/IconTextCard';
 import { cn } from '@/lib/cn';
+import { COMPANY_NAME } from '@/constants';
 
 const Gallery = dynamic(() => import('@/components/Gallery/Gallery'), {
   loading: () => (
@@ -24,10 +25,10 @@ export default function Home() {
                 Since 2015
               </div>
               <h1 className="mb-5 font-headline text-3xl font-extrabold leading-[1.1] text-primary md:mb-6 md:text-5xl lg:text-6xl">
-                Trusted Medical Equipment Distribution Partner
+                Trusted Samsung Medical Equipment Distribution Partner
               </h1>
               <p className="mb-6 max-w-xl text-base leading-relaxed text-on-surface-variant md:mb-8 md:text-lg">
-                We provide cutting-edge diagnostic solutions and premium medical equipment to healthcare institutions across North India, ensuring precision and reliability in every clinical setting.
+                We provide cutting-edge Samsung diagnostic solutions and premium medical equipment to healthcare institutions across India, ensuring precision and reliability in every clinical setting.
               </p>
               <div className="mb-8 flex flex-wrap gap-3 md:gap-4">
                 <Link
@@ -46,8 +47,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-video min-w-0 overflow-hidden rounded-2xl shadow-xl md:aspect-square md:rounded-3xl lg:aspect-[4/3]">
               <Image
-                src="/images/home-hero.jpg"
-                alt="Professional healthcare worker operating a modern diagnostic ultrasound system"
+                src="/images/samsung_logo_hero.jpg"
+                alt="Samsung Healthcare Partner Logo"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 42vw"
@@ -58,7 +59,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 gap-3 border-t border-primary/10 pt-6 text-center md:grid-cols-4 md:gap-8 md:pt-8">
             <div>
-              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">9+</div>
+              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">11+</div>
               <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
                 Years of Excellence
               </div>
@@ -94,7 +95,7 @@ export default function Home() {
               icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="visibility">visibility</span>}
               title="Our Vision"
             >
-              To establish A.N. Medical Systems as a nationally recognized leader in healthcare technology, known for innovation, trust, and excellence in medical equipment solutions.
+              To establish {COMPANY_NAME} as a nationally recognized leader in healthcare technology, known for innovation, trust, and excellence in medical equipment solutions.
             </IconTextCard>
             <IconTextCard
               icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="rocket_launch">rocket_launch</span>}
@@ -106,7 +107,7 @@ export default function Home() {
               icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="fitness_center">fitness_center</span>}
               title="Our Strength"
             >
-              With a dedicated team of over 35+ professionals and a client base exceeding 800+ institutions, A.N. Medical Systems stands on the pillars of trust, service excellence, and consistent growth
+              With a dedicated team of over 35+ professionals and a client base exceeding 800+ institutions, {COMPANY_NAME} stands on the pillars of trust, service excellence, and consistent growth
             </IconTextCard>
           </div>
         </SectionContainer>
@@ -230,7 +231,7 @@ export default function Home() {
                     check
                   </span>
                 </div>
-                <span className="font-medium text-primary">9+ Years of Industry Experience</span>
+                <span className="font-medium text-primary">11+ Years of Industry Experience</span>
               </div>
               <div className="flex items-center gap-3 md:gap-4">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 md:h-8 md:w-8">

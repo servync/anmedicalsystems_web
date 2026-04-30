@@ -4,6 +4,7 @@ import { SectionContainer } from "@/components/layout/PageSection";
 import { careersOpenings } from "@/data/careersOpenings";
 import { JobOpeningCard } from "@/components/careers/JobOpeningCard";
 import { contactJobApplyUrl } from "@/lib/contactApply";
+import { COMPANY_NAME } from "@/constants";
 
 export default function Careers() {
   return (
@@ -24,9 +25,9 @@ export default function Careers() {
           <div className="max-w-2xl">
             <span className="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold mb-4 md:mb-6 tracking-widest uppercase">Join the Authority</span>
             <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-4 md:mb-6 leading-tight tracking-tighter">Innovate the Future of <span className="text-secondary-fixed">Clinical Precision</span></h1>
-            <p className="text-base md:text-lg text-primary-fixed leading-relaxed mb-6 md:mb-8">At <strong>A.N. Medical Systems</strong>, we provide a platform for individuals to grow, learn, and build long-term
-careers. We value dedication, performance, and innovation, offering opportunities across sales,
-service, and administrative roles.</p>
+            <p className="text-base md:text-lg text-primary-fixed leading-relaxed mb-6 md:mb-8">At <strong>{COMPANY_NAME}</strong>, we provide a platform for individuals to grow, learn, and build long-term
+              careers. We value dedication, performance, and innovation, offering opportunities across sales,
+              service, and administrative roles.</p>
             <div>
               <Link
                 className="bg-white text-primary px-8 py-4 rounded-md font-bold text-sm hover:bg-surface-container-low transition-all inline-flex items-center justify-center cursor-pointer no-underline w-full sm:w-auto max-w-xs"
@@ -76,7 +77,7 @@ service, and administrative roles.</p>
         <SectionContainer className="relative z-10">
           <div className="max-w-3xl relative z-20">
             <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 md:mb-6 leading-tight">Ready to lead the clinical revolution?</h2>
-            <p className="text-primary-fixed text-base md:text-xl mb-8 md:mb-10 opacity-90">Join A.N. Medical Systems and help us redefine reliability. Your expertise is the missing piece of the puzzle.</p>
+            <p className="text-primary-fixed text-base md:text-xl mb-8 md:mb-10 opacity-90">Join {COMPANY_NAME} and help us redefine reliability. Your expertise is the missing piece of the puzzle.</p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
               <Link
                 className="bg-secondary-container text-on-secondary-container px-8 md:px-10 py-4 rounded-md font-bold text-base md:text-lg hover:bg-secondary-fixed transition-all cursor-pointer inline-flex items-center justify-center text-center no-underline min-h-[3.25rem] w-full sm:w-auto"

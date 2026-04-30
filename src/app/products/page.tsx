@@ -186,7 +186,7 @@ export default function Products() {
             <div className="bg-surface-container-low rounded-3xl p-5 md:p-8 lg:p-12 border border-outline-variant/10">
               <div className="text-center mb-6 md:mb-8">
                 <div className="text-4xl md:text-6xl font-extrabold text-primary mb-2">#1</div>
-                <div className="text-sm font-bold text-on-surface-variant">Samsung Partner in North India</div>
+                <div className="text-sm font-bold text-on-surface-variant">Samsung Partner in India</div>
               </div>
               <div className="grid grid-cols-3 gap-2 md:gap-4 text-center">
                 <div className="bg-white p-3 md:p-4 rounded-xl shadow-sm">
@@ -194,7 +194,7 @@ export default function Products() {
                   <div className="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mt-1">Installations</div>
                 </div>
                 <div className="bg-white p-3 md:p-4 rounded-xl shadow-sm">
-                  <div className="text-2xl font-extrabold text-primary">9+</div>
+                  <div className="text-2xl font-extrabold text-primary">11+</div>
                   <div className="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mt-1">Years</div>
                 </div>
                 <div className="bg-white p-3 md:p-4 rounded-xl shadow-sm">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PageSection, SectionContainer, sectionY } from "@/components/layout/PageSection";
 import { IconTextCard } from "@/components/ui/IconTextCard";
 import { cn } from "@/lib/cn";
+import { COMPANY_NAME } from "@/constants";
 
 export default function About() {
   return (
@@ -17,36 +18,46 @@ export default function About() {
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-headline font-extrabold text-primary tracking-tight leading-tight">
               Leading Healthcare Technology <span className="hidden md:inline"><br /></span>Distribution Partner Since 2015
             </h1>
-            <div className="space-y-4 text-on-surface-variant text-base md:text-lg leading-relaxed max-w-xl">
-              <p><strong>A.N. Medical Systems</strong> is the premier <strong>authorized distributor</strong> of Samsung Healthcare&apos;s ultrasound and diagnostic imaging systems across North India. We don&apos;t manufacture equipment - we specialize in bringing Samsung&apos;s world-class medical technology to healthcare providers.</p>
-              <p>With <strong>800+ successful installations</strong> across hospitals, clinics, and diagnostic centers in Uttar Pradesh, we&apos;ve built our reputation on reliable distribution, professional installation, and comprehensive after-sales support.</p>
-              <p>As Samsung&apos;s <strong>largest distribution partner in North India</strong>, we bridge the gap between advanced medical technology and healthcare providers who need it.</p>
+            <div className="space-y-4 text-on-surface-variant text-base md:text-lg leading-relaxed max-w-xl mb-8">
+              <p><strong>{COMPANY_NAME}</strong> is the premier <strong>authorized distributor</strong> of Samsung Healthcare&apos;s ultrasound and diagnostic imaging systems across India. We specialize in bringing Samsung&apos;s world-class medical technology to healthcare providers.</p>
+              <p>With <strong>800+ successful installations</strong>, we&apos;ve built our reputation on reliable distribution, professional installation, and comprehensive after-sales support.</p>
             </div>
-            <div className="grid grid-cols-2 gap-3 md:gap-4 mt-6 md:mt-8">
-              <div className="bg-surface-container-low p-4 md:p-6 rounded-xl border border-outline-variant/10 text-center">
-                <div className="text-3xl font-bold text-primary mb-1">800+</div>
-                <div className="text-xs text-on-surface-variant font-medium">Installations</div>
+            <div className="grid grid-cols-2 gap-4 md:gap-6">
+              <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-outline-variant/15 flex items-center gap-4 hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined">verified</span>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-primary mb-0.5">800+</div>
+                  <div className="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Installations</div>
+                </div>
               </div>
-              <div className="bg-surface-container-low p-4 md:p-6 rounded-xl border border-outline-variant/10 text-center">
-                <div className="text-3xl font-bold text-primary mb-1">35+</div>
-                <div className="text-xs text-on-surface-variant font-medium">Team Members</div>
+              <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-outline-variant/15 flex items-center gap-4 hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined">group</span>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-primary mb-0.5">35+</div>
+                  <div className="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Experts</div>
+                </div>
               </div>
             </div>
           </div>
-          <div className="relative">
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl relative">
+
+          <div className="relative mt-8 lg:mt-0">
+            <div className="aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl relative border-8 border-white">
               <Image
-                src="/images/about-hero.jpg"
+                src="/images/samsung_hero.jpg"
                 alt="Samsung Medical Technology"
                 fill
-                className="object-cover"
+                className="object-cover hover:scale-105 transition-transform duration-700"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />
             </div>
             <div className="mt-4 md:mt-0 md:absolute md:-bottom-6 md:-right-6 bg-white p-4 md:p-6 rounded-xl shadow-xl border border-outline-variant/10 max-w-[200px] md:max-w-[200px] w-full sm:w-auto mx-auto md:mx-0">
               <div className="text-primary font-bold text-sm mb-1">#1 Samsung Partner</div>
-              <div className="text-[10px] text-on-surface-variant uppercase tracking-wider">North India</div>
+              <div className="text-[10px] text-on-surface-variant uppercase tracking-wider">India</div>
             </div>
           </div>
         </div>
@@ -149,7 +160,7 @@ export default function About() {
                 />
               </div>
               <div className="p-4 md:p-6">
-                <h5 className="text-primary font-bold text-base md:text-lg">800+ Installations Across North India</h5>
+                <h5 className="text-primary font-bold text-base md:text-lg">800+ Installations Across India</h5>
               </div>
             </div>
             <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10 hover:scale-[1.05] transition-all duration-300 hover:shadow-lg">
@@ -172,20 +183,20 @@ export default function About() {
                 <Image
                   className="object-cover opacity-60"
                   src="/images/about-offices.jpg"
-                  alt="4 Strategic Regional Offices"
+                  alt="6 Strategic Regional Offices"
                   fill
                   sizes="(max-width: 1024px) 100vw, 25vw"
                 />
                 <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
                   <div className="flex flex-wrap gap-2 justify-center">
-                    {['Lucknow', 'Varanasi', 'Prayagraj', 'Kanpur'].map(city => (
+                    {['Lucknow', 'Varanasi', 'Prayagraj', 'Kanpur', 'Bareilly', 'Moradabad'].map(city => (
                       <span key={city} className="bg-primary text-white text-[8px] px-1.5 py-0.5 rounded-full font-bold">📍 {city}</span>
                     ))}
                   </div>
                 </div>
               </div>
               <div className="p-4 md:p-6">
-                <h5 className="text-primary font-bold text-base md:text-lg">4 Strategic Regional Offices</h5>
+                <h5 className="text-primary font-bold text-base md:text-lg">6 Strategic Regional Offices</h5>
               </div>
             </div>
             <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10 hover:scale-[1.05] transition-all duration-300 hover:shadow-lg">
@@ -256,6 +267,20 @@ export default function About() {
                   <p className="text-xs text-on-surface-variant uppercase tracking-wider mt-1">Central UP</p>
                 </div>
               </li>
+              <li className="group rounded-2xl border border-outline-variant/15 bg-surface-container-lowest px-6 py-5 md:px-8 md:py-6 flex flex-1 min-h-[4.5rem] items-center gap-4 md:gap-5 cursor-pointer transition-all duration-300 ease-out hover:border-primary/40 hover:bg-white hover:shadow-md hover:-translate-y-1 active:translate-y-0">
+                <span className="material-symbols-outlined text-secondary text-2xl shrink-0 transition-transform duration-300 group-hover:scale-110">location_on</span>
+                <div className="min-w-0 flex-1">
+                  <h5 className="text-lg font-bold text-primary">Bareilly</h5>
+                  <p className="text-xs text-on-surface-variant uppercase tracking-wider mt-1">Western UP</p>
+                </div>
+              </li>
+              <li className="group rounded-2xl border border-outline-variant/15 bg-surface-container-lowest px-6 py-5 md:px-8 md:py-6 flex flex-1 min-h-[4.5rem] items-center gap-4 md:gap-5 cursor-pointer transition-all duration-300 ease-out hover:border-primary/40 hover:bg-white hover:shadow-md hover:-translate-y-1 active:translate-y-0">
+                <span className="material-symbols-outlined text-secondary text-2xl shrink-0 transition-transform duration-300 group-hover:scale-110">location_on</span>
+                <div className="min-w-0 flex-1">
+                  <h5 className="text-lg font-bold text-primary">Moradabad</h5>
+                  <p className="text-xs text-on-surface-variant uppercase tracking-wider mt-1">Western UP</p>
+                </div>
+              </li>
             </ul>
           </div>
         </div>
@@ -290,7 +315,7 @@ export default function About() {
               <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
-              Follow A.N. Medical Systems on Facebook
+              Follow {COMPANY_NAME} on Facebook
             </a>
           </div>
         </div>

@@ -12,9 +12,9 @@ type SeriesFeatureCardProps = {
 export function SeriesFeatureCard({ href, imageSrc, imageAlt, title, description }: SeriesFeatureCardProps) {
   return (
     <div className="group min-w-0 overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-500 md:rounded-3xl md:hover:shadow-2xl">
-      <div className="relative max-md:aspect-[16/10] max-md:max-h-[200px] overflow-hidden md:aspect-[4/3] md:max-h-none">
+      <div className="relative max-md:aspect-[16/10] max-md:max-h-[200px] overflow-hidden md:aspect-[4/3] md:max-h-none bg-[#f4f5f7]">
         <Image
-          className="scale-105 object-cover transition-transform duration-700 group-hover:scale-100"
+          className="object-contain transition-transform duration-700 group-hover:scale-105 mix-blend-darken"
           src={imageSrc}
           alt={imageAlt}
           fill

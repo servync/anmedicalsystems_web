@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { COMPANY_NAME } from "@/constants";
 
 function ContactFormFallback() {
   return (
@@ -71,7 +72,7 @@ export default function Contact() {
               <ContactForm />
             </Suspense>
           </div>
-          
+
           <div className="lg:col-span-5 space-y-6 md:space-y-8">
             <div className="bg-surface-container-low p-5 md:p-8 rounded-xl">
               <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-secondary shadow-sm mb-6">
@@ -79,9 +80,9 @@ export default function Contact() {
               </div>
               <h3 className="text-xl font-headline font-bold text-primary mb-4">Headquarters</h3>
               <p className="text-on-surface-variant leading-relaxed mb-6">
-                A.N. Medical Systems<br/>
-                C-133 /A, sector-A Mahanagar,<br/>
-                Behind Bhao Rao Devras Civil Hospital,<br/>
+                {COMPANY_NAME}<br />
+                C-133 /A, sector-A Mahanagar,<br />
+                Behind Bhao Rao Devras Civil Hospital,<br />
                 Lucknow, Uttar Pradesh, India - 226006
               </p>
               <a
@@ -93,7 +94,7 @@ export default function Contact() {
                 Get Directions <span className="material-symbols-outlined text-sm">arrow_forward</span>
               </a>
             </div>
-            
+
             <div className="bg-primary text-white p-5 md:p-8 rounded-xl">
               <h3 className="text-xl font-headline font-bold mb-6">Direct Channels</h3>
               <div className="space-y-6">
@@ -122,17 +123,17 @@ export default function Contact() {
                 </div>
                 <div className="flex items-start gap-4">
                   <svg className="w-6 h-6 fill-secondary-container mt-1" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                   </svg>
                   <div>
                     <p className="text-xs text-on-primary-container font-label uppercase">Facebook</p>
-                    <a 
-                      className="font-bold hover:underline cursor-pointer" 
-                      href="https://www.facebook.com/anms01?rdid=Sf9ze4fMnW8UTeDZ&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DrGxt6sfL%2F#" 
-                      target="_blank" 
+                    <a
+                      className="font-bold hover:underline cursor-pointer"
+                      href="https://www.facebook.com/anms01?rdid=Sf9ze4fMnW8UTeDZ&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DrGxt6sfL%2F#"
+                      target="_blank"
                       rel="noopener noreferrer"
                     >
-                      A.N. Medical Systems
+                      {COMPANY_NAME}
                     </a>
                   </div>
                 </div>
