@@ -47,7 +47,7 @@ export default function About() {
           <div className="relative mt-8 lg:mt-0">
             <div className="aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl relative border-8 border-white">
               <Image
-                src="/images/samsung_hero.png"
+                src="/images/samsung_hero.jpg"
                 alt="Samsung Medical Technology"
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-700"
@@ -183,20 +183,20 @@ export default function About() {
                 <Image
                   className="object-cover opacity-60"
                   src="/images/about-offices.jpg"
-                  alt="4 Strategic Regional Offices"
+                  alt="6 Strategic Regional Offices"
                   fill
                   sizes="(max-width: 1024px) 100vw, 25vw"
                 />
                 <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
                   <div className="flex flex-wrap gap-2 justify-center">
-                    {['Lucknow', 'Varanasi', 'Prayagraj', 'Kanpur'].map(city => (
+                    {['Lucknow', 'Varanasi', 'Prayagraj', 'Kanpur', 'Bareilly', 'Moradabad'].map(city => (
                       <span key={city} className="bg-primary text-white text-[8px] px-1.5 py-0.5 rounded-full font-bold">📍 {city}</span>
                     ))}
                   </div>
                 </div>
               </div>
               <div className="p-4 md:p-6">
-                <h5 className="text-primary font-bold text-base md:text-lg">4 Strategic Regional Offices</h5>
+                <h5 className="text-primary font-bold text-base md:text-lg">6 Strategic Regional Offices</h5>
               </div>
             </div>
             <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10 hover:scale-[1.05] transition-all duration-300 hover:shadow-lg">
@@ -265,6 +265,20 @@ export default function About() {
                 <div className="min-w-0 flex-1">
                   <h5 className="text-lg font-bold text-primary">Kanpur</h5>
                   <p className="text-xs text-on-surface-variant uppercase tracking-wider mt-1">Central UP</p>
+                </div>
+              </li>
+              <li className="group rounded-2xl border border-outline-variant/15 bg-surface-container-lowest px-6 py-5 md:px-8 md:py-6 flex flex-1 min-h-[4.5rem] items-center gap-4 md:gap-5 cursor-pointer transition-all duration-300 ease-out hover:border-primary/40 hover:bg-white hover:shadow-md hover:-translate-y-1 active:translate-y-0">
+                <span className="material-symbols-outlined text-secondary text-2xl shrink-0 transition-transform duration-300 group-hover:scale-110">location_on</span>
+                <div className="min-w-0 flex-1">
+                  <h5 className="text-lg font-bold text-primary">Bareilly</h5>
+                  <p className="text-xs text-on-surface-variant uppercase tracking-wider mt-1">Western UP</p>
+                </div>
+              </li>
+              <li className="group rounded-2xl border border-outline-variant/15 bg-surface-container-lowest px-6 py-5 md:px-8 md:py-6 flex flex-1 min-h-[4.5rem] items-center gap-4 md:gap-5 cursor-pointer transition-all duration-300 ease-out hover:border-primary/40 hover:bg-white hover:shadow-md hover:-translate-y-1 active:translate-y-0">
+                <span className="material-symbols-outlined text-secondary text-2xl shrink-0 transition-transform duration-300 group-hover:scale-110">location_on</span>
+                <div className="min-w-0 flex-1">
+                  <h5 className="text-lg font-bold text-primary">Moradabad</h5>
+                  <p className="text-xs text-on-surface-variant uppercase tracking-wider mt-1">Western UP</p>
                 </div>
               </li>
             </ul>
