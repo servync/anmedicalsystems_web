@@ -16,7 +16,7 @@ export type CatalogCardItem = {
   href: string;
 };
 
-export type UltrasoundSeriesId = "v" | "hs" | "rs" | "hera" | "c";
+export type UltrasoundSeriesId = "v" | "hs" | "rs" | "hera" | "cv";
 
 export type UltrasoundSeries = {
   id: UltrasoundSeriesId;
@@ -62,7 +62,6 @@ export const ultrasoundCatalog: UltrasoundSeries[] = [
       { path: "HS50", label: "HS50", desc: "Samsung HS50 ultrasound system for women’s health offers accurate fetal biometry and 3D/4D imaging for obstetric and gynecological care.", imgName: "hs50.png" },
       { path: "HS40", label: "HS40", desc: "Enhance women’s health exams with Samsung HS40 ultrasound, offering advanced imaging, AI tools, and efficient workflow", imgName: "hs40.png" },
       { path: "HS30", label: "HS30", desc: "Samsung HS30 ultrasound system offers versatile and efficient imaging solutions tailored for everyday womens health diagnostics.", imgName: "hs30.png" },
-      { path: "HM70EVO", label: "HM70 EVO", desc: "Explore the Samsung HM70 EVO ultrasound for women’s health, delivering clear imaging, efficiency, and confidence in obstetric and gynecologic care.", imgName: "hm70evo.png" },
     ].map(({ path, label, desc, imgName }) => usRow("WomensHealth", path, label, desc, imgName)),
   },
   {
@@ -88,13 +87,13 @@ export const ultrasoundCatalog: UltrasoundSeries[] = [
     ),
   },
   {
-    id: "c",
-    tabLabel: "C Series",
+    id: "cv",
+    tabLabel: "CV Series",
     items: [
-      { path: "C8", label: "C8", desc: "Discover the C8 ultrasound system for advanced cardiovascular imaging.", imgName: "c-series.png" },
-      { path: "C7", label: "C7", desc: "Explore the C7 cardiovascular ultrasound system for precise diagnostics.", imgName: "c-series.png" },
-      { path: "C6", label: "C6", desc: "The C6 provides reliable and clear cardiovascular ultrasound imaging.", imgName: "c-series.png" },
-      { path: "C5", label: "C5", desc: "Compact and efficient, the C5 ultrasound system is tailored for cardiovascular needs.", imgName: "c-series.png" },
+      { path: "CV8", label: "CV8", desc: "Discover the CV8 ultrasound system for advanced cardiovascular imaging.", imgName: "cv-series.png" },
+      { path: "CV7", label: "CV7", desc: "Explore the CV7 cardiovascular ultrasound system for precise diagnostics.", imgName: "cv-series.png" },
+      { path: "CV6", label: "CV6", desc: "The CV6 provides reliable and clear cardiovascular ultrasound imaging.", imgName: "cv-series.png" },
+      { path: "CV5", label: "CV5", desc: "Compact and efficient, the CV5 ultrasound system is tailored for cardiovascular needs.", imgName: "cv-series.png" },
     ].map(({ path, label, desc, imgName }) =>
       usRow("Cardiovascular", path, label, desc, imgName),
     ),
