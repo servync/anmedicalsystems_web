@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 1080, 1920],
     imageSizes: [32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "samsunghealthcare.com",
+      },
+    ],
   },
 };
 

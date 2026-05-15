@@ -45,15 +45,16 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="relative aspect-video min-w-0 overflow-hidden rounded-2xl shadow-xl md:aspect-square md:rounded-3xl lg:aspect-[4/3]">
+            <div className="relative flex aspect-video min-w-0 items-center justify-center md:aspect-square lg:aspect-[4/3]">
               <Image
-                src="/images/samsung_logo_hero.jpg"
-                alt="Samsung Healthcare Partner Logo"
+                src="/images/hero-equipment.jpg"
+                alt="Samsung Mobile X-Ray Equipment"
                 fill
-                className="object-cover"
+                className="object-contain mix-blend-multiply mix-blend-darken"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 42vw"
                 priority
                 fetchPriority="high"
+                style={{ mixBlendMode: 'multiply' }}
               />
             </div>
           </div>
