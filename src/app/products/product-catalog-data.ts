@@ -77,7 +77,7 @@ export const ultrasoundCatalog: UltrasoundSeries[] = [
     id: "hera",
     tabLabel: "HERA Series",
     items: [
-      { path: "HERAZ10", label: "HERA Z10", desc: "Explore the new Samsung HERA Z10, delivering state-of-the-art imaging and AI features for women's health.", imgName: "heraz10.png" },
+      { path: "HERAZ20", label: "HERA Z20", desc: "Explore the new Samsung HERA Z20, delivering state-of-the-art imaging and AI features for women's health.", imgName: "heraz10.png" },
       { path: "HERAW10ELITE", label: "HERA W10 ELITE", desc: "Explore HERA W10 Elite, Samsung’s premium ultrasound system for obstetrics and gynecology with advanced imaging and AI tools.", imgName: "heraw10elite.png" },
       { path: "HERAW10", label: "HERA W10", desc: "Discover Samsung's HERA W10 ultrasound system for women’s health, offering crystal-clear imaging and advanced diagnostic tools.", imgName: "heraw10.png" },
       { path: "HERAI10", label: "HERA I10", desc: "Explore Samsung HERA I10 ultrasound system with built-in patient chair offering ergonomic design, multiple positioning, and advanced imaging", imgName: "herai10.png" },
