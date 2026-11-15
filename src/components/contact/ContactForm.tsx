@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { CONTACT_SUBJECT_JOB_APPLY } from "@/lib/contactApply";
+import { submitToWeb3Forms } from "@/lib/web3forms";
 
 const SUBJECT_VALUES = [
   "product-quotation",
@@ -21,8 +22,6 @@ const SUBJECT_LABELS: Record<Exclude<SubjectValue, "">, string> = {
   general: "General Information",
   [CONTACT_SUBJECT_JOB_APPLY]: "Job Apply",
 };
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 
 function isSubjectValue(v: string | null): v is SubjectValue {
   return v !== null && (SUBJECT_VALUES as readonly string[]).includes(v);
@@ -65,12 +64,6 @@ export function ContactForm() {
       return;
     }
 
-    if (!WEB3FORMS_ACCESS_KEY) {
-      setStatusType("error");
-      setStatusMessage("Missing NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY in environment.");
-      return;
-    }
-
     const formData = new FormData(formElement);
     const detailsValue = String(formData.get("message") ?? "");
     const alphabetCount = (detailsValue.match(/[A-Za-z]/g) ?? []).length;
@@ -85,7 +78,6 @@ export function ContactForm() {
       return;
     }
 
-    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
     if (subject) {
       formData.append("subject", SUBJECT_LABELS[subject]);
     }
@@ -95,27 +87,9 @@ export function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const payload = Object.fromEntries(formData.entries());
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      const raw = await response.text();
-      let data: { success?: boolean; message?: string } = {};
-      try {
-        data = JSON.parse(raw) as { success?: boolean; message?: string };
-      } catch {
-        data = {
-          success: false,
-          message: "Unexpected response from Web3Forms.",
-        };
-      }
+      const data = await submitToWeb3Forms(formData);
 
-      if (response.ok && data.success) {
+      if (data.success) {
         setStatusType("success");
         setStatusMessage("Your inquiry has been sent successfully.");
         console.log("Your inquiry has been sent successfully.");

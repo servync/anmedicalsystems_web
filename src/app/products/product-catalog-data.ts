@@ -12,8 +12,10 @@ export function buildUltrasoundHref(pathSegment: UltrasoundPathSegment, modelPat
 export type CatalogCardItem = {
   name: string;
   desc: string;
-  img: string;
-  href: string;
+  /** null = published without a photo (snapshot data) */
+  img: string | null;
+  /** null = published without a manufacturer link (snapshot data) */
+  href: string | null;
 };
 
 export type UltrasoundSeriesId = "v" | "hs" | "rs" | "hera" | "cv";
