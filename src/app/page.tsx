@@ -5,12 +5,12 @@ import { SeriesFeatureCard } from '@/components/home/SeriesFeatureCard';
 import { PageSection, SectionContainer, sectionY } from '@/components/layout/PageSection';
 import { IconFeatureColumn } from '@/components/ui/IconFeatureColumn';
 import { IconTextCard } from '@/components/ui/IconTextCard';
-import { AnSureLogo } from '@/components/refurbished/AnSure';
+import { BrandLogo, brandText } from '@/components/refurbished/RefurbishedBrand';
 import { RefurbishedCard } from '@/components/refurbished/RefurbishedCard';
 import { cn } from '@/lib/cn';
 import { DEFAULT_MISSION, DEFAULT_VISION, refurbishedCardData } from '@/lib/site-content';
 import { siteDetailsFrom, type SiteDetails } from '@/lib/site-details';
-import { getAnSureArt, getSiteSnapshot, siteBaseUrl, siteImageUrl } from '@/lib/site-snapshot';
+import { getRefurbishedBrand, getSiteSnapshot, siteBaseUrl, siteImageUrl } from '@/lib/site-snapshot';
 import { COMPANY_NAME } from '@/constants';
 
 const Gallery = dynamic(() => import('@/components/Gallery/Gallery'), {
@@ -49,14 +49,14 @@ const BUY_LINKS = [
     href: '/refurbished',
     icon: 'autorenew',
     title: 'Buy Refurbished Equipment',
-    text: 'AN Sure verified refurbished systems, available now.',
+    text: 'Verified refurbished systems, available now.',
   },
 ];
 
 export default async function Home() {
   const snapshot = await getSiteSnapshot();
   const home = snapshot?.pages.home ?? null;
-  const anSure = await getAnSureArt();
+  const brand = await getRefurbishedBrand();
   const baseUrl = siteBaseUrl();
   const heroImage = siteImageUrl(home?.heroImage);
   const { facts } = siteDetailsFrom(snapshot);
@@ -249,9 +249,9 @@ export default async function Home() {
           <SectionContainer variant="wideInner">
             <div className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end md:gap-8">
               <div className="max-w-2xl min-w-0">
-                <AnSureLogo src={anSure.logo} className="mb-4 h-12 md:h-14" />
+                <BrandLogo brand={brand} className="mb-4 h-12 md:h-14" />
                 <h2 className="mb-4 font-headline text-3xl font-bold text-primary md:mb-6 md:text-5xl">
-                  AN Sure Refurbished Equipment
+                  {brandText(brand.name, 'Refurbished Equipment')}
                 </h2>
                 <p className="text-base text-on-surface-variant md:text-xl">
                   Verified refurbished systems with warranty, AMC or CMC, available now.
@@ -272,7 +272,7 @@ export default async function Home() {
             </div>
             <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 md:gap-10">
               {refurbished.map((unit) => (
-                <RefurbishedCard key={unit.slug} unit={unit} />
+                <RefurbishedCard key={unit.slug} unit={unit} brandName={brand.name} />
               ))}
             </div>
           </SectionContainer>

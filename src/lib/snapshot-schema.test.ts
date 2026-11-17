@@ -96,9 +96,14 @@ describe("parseSnapshot", () => {
     expect(s?.pages).toEqual({ home: null, careers: null, about: null, refurbished: null });
   });
 
-  it("parses the AN Sure artwork and drops an invalid picture", () => {
-    const s = parseSnapshot(snapshot({ pages: { refurbished: { logo: IMG_A, seal: "../evil.svg" } } }));
-    expect(s?.pages.refurbished).toEqual({ logo: IMG_A, seal: null });
+  it("parses the refurbished branding and drops an invalid picture", () => {
+    const s = parseSnapshot(snapshot({ pages: { refurbished: { logo: IMG_A, seal: "../evil.svg", name: " Acme Renew " } } }));
+    expect(s?.pages.refurbished).toEqual({ logo: IMG_A, seal: null, name: "Acme Renew" });
+  });
+
+  it("reads branding published before the name existed", () => {
+    const s = parseSnapshot(snapshot({ pages: { refurbished: { logo: null, seal: null } } }));
+    expect(s?.pages.refurbished).toEqual({ logo: null, seal: null, name: null });
   });
 
   it("treats missing collections as empty", () => {

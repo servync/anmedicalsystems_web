@@ -5,12 +5,13 @@ import { cn } from "@/lib/cn";
 import { unitKind, type RefurbishedCardData } from "@/lib/site-content";
 import type { SiteDetails } from "@/lib/site-details";
 import type { SnapshotSoldUnit } from "@/lib/snapshot-schema";
-import { AnSureTag } from "./AnSure";
+import { BrandTag } from "./RefurbishedBrand";
 import { RefurbishedCard } from "./RefurbishedCard";
 
 /** What a shared link to a sold unit shows: the unit marked Sold, plus units available now. */
-export function SoldUnit({ unit, imageUrl, similar, phone }: {
+export function SoldUnit({ unit, imageUrl, similar, phone, brandName }: {
   unit: SnapshotSoldUnit;
+  brandName: string | null;
   imageUrl: string | null;
   similar: RefurbishedCardData[];
   /** Main phone from Site details. */
@@ -47,7 +48,7 @@ export function SoldUnit({ unit, imageUrl, similar, phone }: {
             </div>
 
             <div className="min-w-0">
-              <AnSureTag suffix="Sold" />
+              <BrandTag name={brandName} suffix="Sold" />
               <h1 className="mt-3 mb-1 font-headline text-2xl font-extrabold leading-tight text-primary break-words md:text-4xl">
                 {unit.title}
               </h1>
@@ -90,7 +91,7 @@ export function SoldUnit({ unit, imageUrl, similar, phone }: {
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
               {similar.map((card) => (
-                <RefurbishedCard key={card.slug} unit={card} />
+                <RefurbishedCard key={card.slug} unit={card} brandName={brandName} />
               ))}
             </div>
           </SectionContainer>

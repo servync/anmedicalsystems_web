@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageSection, SectionContainer, sectionY } from "@/components/layout/PageSection";
-import { AnSureSeal, AnSureTag } from "@/components/refurbished/AnSure";
+import { BrandSeal, BrandTag, brandText } from "@/components/refurbished/RefurbishedBrand";
 import { ShareUnit } from "@/components/refurbished/ShareUnit";
 import { SoldUnit } from "@/components/refurbished/SoldUnit";
 import { UnitEnquiryForm } from "@/components/refurbished/UnitEnquiryForm";
@@ -22,7 +22,7 @@ import {
   unitSummary,
 } from "@/lib/site-content";
 import { siteDetailsFrom } from "@/lib/site-details";
-import { getAnSureArt, getSiteSnapshot, siteBaseUrl, siteImageUrl } from "@/lib/site-snapshot";
+import { getRefurbishedBrand, getSiteSnapshot, siteBaseUrl, siteImageUrl } from "@/lib/site-snapshot";
 
 const STRIP_ID = "prefer-new";
 
@@ -47,17 +47,17 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const found = await findUnit(slug);
+  const [found, { name }] = await Promise.all([findUnit(slug), getRefurbishedBrand()]);
   if (!found) {
     const gone = await findSold(slug);
     if (!gone) return { title: `Refurbished Equipment | ${COMPANY_NAME}`, robots: { index: false } };
     const title = `${gone.sold.title} (Sold) | ${COMPANY_NAME}`;
-    const description = `This AN Sure refurbished unit has been sold. See units available now from ${COMPANY_NAME}.`;
+    const description = `This ${brandText(name, "refurbished", "refurbished")} unit has been sold. See units available now from ${COMPANY_NAME}.`;
     const image = siteImageUrl(gone.sold.image);
     return { title, description, robots: { index: false }, openGraph: { title, description, images: image ? [image] : undefined } };
   }
   const { unit } = found;
-  const title = `${unit.title} (AN Sure Refurbished) | ${COMPANY_NAME}`;
+  const title = `${unit.title} (${brandText(name)}) | ${COMPANY_NAME}`;
   const description = [unitKind(unit.line), unitSummary(unit), coverageText(unit.coverage), priceText(unit.price)]
     .filter(Boolean)
     .join(" · ");
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function RefurbishedUnitPage({ params }: Props) {
   const { slug } = await params;
-  const found = await findUnit(slug);
+  const [found, brand] = await Promise.all([findUnit(slug), getRefurbishedBrand()]);
   if (!found) {
     const gone = await findSold(slug);
     if (!gone) notFound();
@@ -78,12 +78,12 @@ export default async function RefurbishedUnitPage({ params }: Props) {
         imageUrl={siteImageUrl(gone.sold.image)}
         similar={similarRefurbished(gone.snapshot, gone.sold.line, siteBaseUrl())}
         phone={siteDetailsFrom(gone.snapshot).phones[0]}
+        brandName={brand.name}
       />
     );
   }
   const { snapshot, unit } = found;
   const phone = siteDetailsFrom(snapshot).phones[0];
-  const { seal } = await getAnSureArt();
 
   const images = unit.images.map((p) => siteImageUrl(p)).filter((src): src is string => src !== null);
   const probes = unit.probes.map((p) => ({ name: p.name, src: siteImageUrl(p.image) }));
@@ -128,7 +128,7 @@ export default async function RefurbishedUnitPage({ params }: Props) {
 
             <aside className="min-w-0 space-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
               <div className="rounded-xl border border-outline-variant/10 bg-white p-5 shadow-sm md:rounded-2xl md:p-6">
-                <AnSureTag suffix="Available" />
+                <BrandTag name={brand.name} suffix="Available" />
                 <h1 className="mt-3 mb-1 font-headline text-2xl font-extrabold leading-tight text-primary md:text-3xl">
                   {unit.title}
                 </h1>
@@ -150,13 +150,13 @@ export default async function RefurbishedUnitPage({ params }: Props) {
                   </span>
                   Call {phone.display}
                 </a>
-                <ShareUnit title={unit.title} slug={unit.slug} variant="whatsapp" className="mt-3" />
+                <ShareUnit title={unit.title} slug={unit.slug} brandName={brand.name} variant="full" className="mt-3" />
               </div>
 
               <div className="rounded-xl bg-surface-container p-5 md:rounded-2xl md:p-6">
                 <div className="mb-3 flex items-center gap-3">
-                  <AnSureSeal src={seal} className="h-16 w-16 shrink-0" />
-                  <h2 className="text-sm font-bold text-primary">Buying With Confidence: AN Sure Verified Refurbished</h2>
+                  <BrandSeal src={brand.seal} className="h-16 w-16 shrink-0" />
+                  <h2 className="text-sm font-bold text-primary">Buying With Confidence: {brandText(brand.name, "Verified Refurbished", "Verified Refurbished")}</h2>
                 </div>
                 <ul className="space-y-3 text-sm text-on-surface-variant">
                   <li className="flex gap-2">

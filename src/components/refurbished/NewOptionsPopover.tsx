@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ProductChoice } from "@/components/ProductChoice";
 import { useEffect, useId, useRef, useState } from "react";
 import type { CatalogCardItem } from "@/app/products/product-catalog-data";
 
@@ -83,27 +84,19 @@ export function NewOptionsPopover({ alternatives }: { alternatives: CatalogCardI
                     <span className="block text-xs font-bold text-primary">{alt.name}</span>
                     <span className="block text-[11px] leading-snug text-on-surface-variant line-clamp-2">{alt.desc}</span>
                   </span>
-                  {alt.href && (
-                    <span className="material-symbols-outlined text-base text-primary" aria-hidden>
-                      arrow_outward
-                    </span>
-                  )}
+                  <span className="material-symbols-outlined text-base text-primary" aria-hidden>
+                    chevron_right
+                  </span>
                 </>
               );
               return (
                 <li key={alt.name}>
-                  {alt.href ? (
-                    <a
-                      href={alt.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-lg p-1 hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-primary"
-                    >
-                      {body}
-                    </a>
-                  ) : (
-                    <div className="flex items-center gap-2 p-1">{body}</div>
-                  )}
+                  <ProductChoice
+                    product={{ name: alt.name, desc: alt.desc || null, href: alt.href }}
+                    className="flex items-center gap-2 rounded-lg p-1 hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-primary"
+                  >
+                    {body}
+                  </ProductChoice>
                 </li>
               );
             })}

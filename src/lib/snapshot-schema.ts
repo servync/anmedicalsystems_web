@@ -102,8 +102,8 @@ export type SnapshotAboutPage = {
   ctaDescription: string | null;
 };
 
-/** AN Sure artwork; a null picture keeps the built-in one in /public/images/ansure. */
-export type SnapshotRefurbishedPage = { logo: string | null; seal: string | null };
+/** Refurbished branding; any part may be null, and a null part is simply not shown. */
+export type SnapshotRefurbishedPage = { logo: string | null; seal: string | null; name: string | null };
 
 export type SocialNetwork = "facebook" | "instagram" | "linkedin" | "youtube" | "x";
 
@@ -483,7 +483,11 @@ export function parseSnapshot(raw: unknown): SiteSnapshot | null {
       careers: parseCareers(pages.careers),
       about: parseAbout(pages.about),
       refurbished: isObj(pages.refurbished)
-        ? { logo: imagePath(pages.refurbished.logo), seal: imagePath(pages.refurbished.seal) }
+        ? {
+            logo: imagePath(pages.refurbished.logo),
+            seal: imagePath(pages.refurbished.seal),
+            name: text(pages.refurbished.name)?.slice(0, 40) ?? null,
+          }
         : null,
     },
     site: parseSite(raw.site),

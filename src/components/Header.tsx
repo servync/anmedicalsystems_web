@@ -16,11 +16,11 @@ const NAV_ITEMS = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-/** `anSureLogo`: published AN Sure logo URL (or the built-in file), shown beside the brand on refurbished pages. */
-export default function Header({ anSureLogo }: { anSureLogo: string }) {
+/** `refurbishedLogo`: published refurbished brand logo URL, shown beside the company name on refurbished pages. */
+export default function Header({ refurbishedLogo }: { refurbishedLogo: string | null }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const isRefurbished = pathname === "/refurbished" || pathname.startsWith("/refurbished/");
+  const isRefurbished = refurbishedLogo !== null && (pathname === "/refurbished" || pathname.startsWith("/refurbished/"));
 
   useEffect(() => {
     setMenuOpen(false);
@@ -67,17 +67,16 @@ export default function Header({ anSureLogo }: { anSureLogo: string }) {
               {COMPANY_NAME}
             </span>
           </Link>
-          {isRefurbished && (
+          {isRefurbished && refurbishedLogo && (
             <Link
               href="/refurbished"
               className="hidden sm:flex lg:hidden xl:flex shrink-0 items-center border-l border-outline-variant/50 pl-3 transition-opacity hover:opacity-80"
             >
               <Image
-                src={anSureLogo}
-                alt="AN Sure refurbished"
+                src={refurbishedLogo}
+                alt="Refurbished"
                 width={460}
                 height={140}
-                unoptimized
                 className="h-9 w-auto"
               />
             </Link>

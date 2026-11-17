@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ProductChoice } from "@/components/ProductChoice";
 import type { CatalogCardItem } from "./product-catalog-data";
 
 type ProductCatalogCardProps = {
@@ -33,11 +34,9 @@ export function ProductCatalogCard({ item }: ProductCatalogCardProps) {
     </>
   );
 
-  return item.href ? (
-    <a href={item.href} target="_blank" rel="noopener noreferrer" className={cardClassName}>
+  return (
+    <ProductChoice product={item} className={cardClassName}>
       {content}
-    </a>
-  ) : (
-    <div className={cardClassName}>{content}</div>
+    </ProductChoice>
   );
 }

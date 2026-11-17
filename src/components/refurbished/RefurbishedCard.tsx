@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { RefurbishedCardData } from "@/lib/site-content";
-import { AnSureTag } from "./AnSure";
+import { BrandTag } from "./RefurbishedBrand";
 import { NewOptionsPopover } from "./NewOptionsPopover";
 import { ShareUnit } from "./ShareUnit";
 
-export function RefurbishedCard({ unit }: { unit: RefurbishedCardData }) {
+export function RefurbishedCard({ unit, brandName }: { unit: RefurbishedCardData; brandName: string | null }) {
   const href = `/refurbished/${unit.slug}`;
   return (
     <article className="flex h-full min-w-0 flex-col rounded-xl border border-outline-variant/10 bg-white p-3 shadow-sm transition-shadow hover:shadow-md md:rounded-2xl md:p-4">
@@ -21,7 +21,7 @@ export function RefurbishedCard({ unit }: { unit: RefurbishedCardData }) {
             />
           )}
         </Link>
-        <AnSureTag className="absolute left-2 top-2" />
+        <BrandTag name={brandName} className="absolute left-2 top-2" />
         {unit.alternatives.length > 0 && <NewOptionsPopover alternatives={unit.alternatives} />}
       </div>
       <h3 className="text-base font-bold leading-snug text-primary break-words md:text-lg">
@@ -46,7 +46,7 @@ export function RefurbishedCard({ unit }: { unit: RefurbishedCardData }) {
         >
           Enquire Now
         </Link>
-        <ShareUnit title={unit.title} slug={unit.slug} variant="icon" />
+        <ShareUnit title={unit.title} slug={unit.slug} brandName={brandName} variant="icon" />
       </div>
     </article>
   );

@@ -54,7 +54,7 @@ function FacetGroup({ title, facets, chosen, onToggle }: {
   );
 }
 
-/** AN Sure listing: category / brand filters with counts, sort, and the matching cards. */
+/** Refurbished listing: category / brand filters with counts, sort, and the matching cards. */
 export function RefurbishedFilter({ items }: { items: FilterItem[] }) {
   const [lines, setLines] = useState<Set<string>>(new Set());
   const [brands, setBrands] = useState<Set<string>>(new Set());

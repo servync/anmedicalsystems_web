@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { BUILT_IN_ANSURE } from "@/components/refurbished/AnSure";
+import type { RefurbishedBrand } from "@/components/refurbished/RefurbishedBrand";
 import { SITE_SNAPSHOT_TAG } from "./revalidate";
 import { DEFAULT_SITE_DETAILS, siteDetailsFrom, type SiteDetails } from "./site-details";
 import { parseLatestPointer, parseSnapshot, snapshotImageUrl, type SiteSnapshot } from "./snapshot-schema";
@@ -101,16 +101,13 @@ export function siteImageUrl(path: string | null | undefined): string | null {
   return snapshotImageUrl(siteBaseUrl(), path);
 }
 
-/** Published AN Sure logo and seal, each falling back to the built-in file (also when the snapshot is unavailable). */
-export async function getAnSureArt(): Promise<{ logo: string; seal: string }> {
+/** Published refurbished branding; every part is null when unset or when the snapshot is unavailable. */
+export async function getRefurbishedBrand(): Promise<RefurbishedBrand> {
   let page: SiteSnapshot["pages"]["refurbished"] = null;
   try {
     page = (await getSiteSnapshot())?.pages.refurbished ?? null;
   } catch (err) {
-    console.error("[site-snapshot] using built-in AN Sure artwork:", err instanceof Error ? err.message : String(err));
+    console.error("[site-snapshot] refurbished branding unavailable:", err instanceof Error ? err.message : String(err));
   }
-  return {
-    logo: siteImageUrl(page?.logo) ?? BUILT_IN_ANSURE.logo,
-    seal: siteImageUrl(page?.seal) ?? BUILT_IN_ANSURE.seal,
-  };
+  return { logo: siteImageUrl(page?.logo), seal: siteImageUrl(page?.seal), name: page?.name ?? null };
 }

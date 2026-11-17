@@ -2,27 +2,29 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageSection, SectionContainer, sectionY } from "@/components/layout/PageSection";
-import { AnSureLogo } from "@/components/refurbished/AnSure";
+import { BrandLogo, brandText } from "@/components/refurbished/RefurbishedBrand";
 import { RefurbishedCard } from "@/components/refurbished/RefurbishedCard";
 import { RefurbishedFilter } from "@/components/refurbished/RefurbishedFilter";
 import { COMPANY_NAME } from "@/constants";
 import { cn } from "@/lib/cn";
 import { refurbishedCardData } from "@/lib/site-content";
 import { siteDetailsFrom } from "@/lib/site-details";
-import { getAnSureArt, getSiteSnapshot, siteBaseUrl } from "@/lib/site-snapshot";
+import { getRefurbishedBrand, getSiteSnapshot, siteBaseUrl } from "@/lib/site-snapshot";
 
-export const metadata: Metadata = {
-  title: `AN Sure Refurbished Medical Equipment | ${COMPANY_NAME}`,
-  description:
-    "AN Sure verified refurbished ultrasound and X-ray systems from A.N. Medical Systems, with warranty, AMC or CMC.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { name } = await getRefurbishedBrand();
+  return {
+    title: `${brandText(name, "Refurbished Medical Equipment")} | ${COMPANY_NAME}`,
+    description: `Verified refurbished ultrasound and X-ray systems from ${COMPANY_NAME}, with warranty, AMC or CMC.`,
+  };
+}
 
 export default async function RefurbishedPage() {
   const snapshot = await getSiteSnapshot();
   const baseUrl = siteBaseUrl();
   const units = snapshot ? snapshot.refurbished.map((u) => refurbishedCardData(snapshot, u, baseUrl)) : [];
   const phone = siteDetailsFrom(snapshot).phones[0];
-  const { logo } = await getAnSureArt();
+  const brand = await getRefurbishedBrand();
 
   return (
     <>
@@ -38,9 +40,11 @@ export default async function RefurbishedPage() {
         <div className="absolute inset-0 hidden bg-gradient-to-r from-[#0b2545] via-[#0b2545]/90 to-transparent md:block" aria-hidden />
         <SectionContainer className={cn("relative", sectionY.hero)}>
           <div className="min-w-0 max-w-2xl">
-            <span className="mb-6 inline-flex rounded-xl bg-white px-3 py-2 shadow-sm">
-              <AnSureLogo src={logo} priority className="h-10 md:h-12" />
-            </span>
+            {(brand.logo || brand.name) && (
+              <span className="mb-6 inline-flex rounded-xl bg-white px-3 py-2 shadow-sm">
+                <BrandLogo brand={brand} priority className="h-10 md:h-12" />
+              </span>
+            )}
             <h1 className="mb-4 font-headline text-3xl font-extrabold leading-[1.1] text-white md:text-5xl">
               Refurbished Medical Equipment
             </h1>
@@ -48,7 +52,7 @@ export default async function RefurbishedPage() {
               Professionally refurbished <span aria-hidden>|</span> Quality assured <span aria-hidden>|</span> Cost effective
             </p>
             <p className="mb-8 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
-              Every AN Sure unit is checked and refurbished by {COMPANY_NAME}. Each listing shows the real unit and its
+              Every {brandText(brand.name, "unit", "refurbished unit")} is checked and refurbished by {COMPANY_NAME}. Each listing shows the real unit and its
               warranty, AMC or CMC, and our specialists answer your enquiry directly.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -79,7 +83,7 @@ export default async function RefurbishedPage() {
                 line: u.line,
                 brand: u.brand,
                 priceValue: u.priceValue,
-                card: <RefurbishedCard unit={u} />,
+                card: <RefurbishedCard unit={u} brandName={brand.name} />,
               }))}
             />
           ) : (

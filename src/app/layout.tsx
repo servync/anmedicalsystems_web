@@ -4,7 +4,7 @@ import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Header from '@/components/Header';
-import { getAnSureArt } from '@/lib/site-snapshot';
+import { getRefurbishedBrand } from '@/lib/site-snapshot';
 import Footer from '@/components/Footer';
 
 const outfit = Outfit({
@@ -49,7 +49,7 @@ export default async function RootLayout({
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className="bg-background text-on-surface font-body selection:bg-primary/20">
-        <Header anSureLogo={(await getAnSureArt()).logo} />
+        <Header refurbishedLogo={(await getRefurbishedBrand()).logo} />
         <main className="mt-20 min-w-0 max-w-full flex-1 overflow-x-clip">
           {children}
         </main>

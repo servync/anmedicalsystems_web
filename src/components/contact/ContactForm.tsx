@@ -2,11 +2,11 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { CONTACT_SUBJECT_JOB_APPLY } from "@/lib/contactApply";
+import { CONTACT_SUBJECT_JOB_APPLY, CONTACT_SUBJECT_QUOTE, contactPrefill } from "@/lib/contactApply";
 import { submitToWeb3Forms } from "@/lib/web3forms";
 
 const SUBJECT_VALUES = [
-  "product-quotation",
+  CONTACT_SUBJECT_QUOTE,
   "technical-support",
   "partnership",
   "general",
@@ -16,7 +16,7 @@ const SUBJECT_VALUES = [
 type SubjectValue = (typeof SUBJECT_VALUES)[number] | "";
 
 const SUBJECT_LABELS: Record<Exclude<SubjectValue, "">, string> = {
-  "product-quotation": "Product Quotation",
+  [CONTACT_SUBJECT_QUOTE]: "Product Quotation",
   "technical-support": "Technical Support",
   partnership: "Partnership Inquiry",
   general: "General Information",
@@ -31,6 +31,8 @@ export function ContactForm() {
   const searchParams = useSearchParams();
   const subjectQ = searchParams.get("subject");
   const roleQ = searchParams.get("role");
+  const productQ = searchParams.get("product");
+  const detailsQ = searchParams.get("details");
 
   const [subject, setSubject] = useState<SubjectValue>("");
   const [details, setDetails] = useState("");
@@ -46,12 +48,8 @@ export function ContactForm() {
       setSubject("");
     }
 
-    if (subjectQ === CONTACT_SUBJECT_JOB_APPLY && roleQ) {
-      setDetails(`I am applying for: ${roleQ}\n\n`);
-      return;
-    }
-    setDetails("");
-  }, [subjectQ, roleQ]);
+    setDetails(contactPrefill(subjectQ, roleQ, productQ, detailsQ));
+  }, [subjectQ, roleQ, productQ, detailsQ]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -101,11 +99,7 @@ export function ContactForm() {
         } else {
           setSubject("");
         }
-        if (subjectQ === CONTACT_SUBJECT_JOB_APPLY && roleQ) {
-          setDetails(`I am applying for: ${roleQ}\n\n`);
-        } else {
-          setDetails("");
-        }
+        setDetails(contactPrefill(subjectQ, roleQ, productQ, detailsQ));
         return;
       }
 
@@ -187,7 +181,7 @@ export function ContactForm() {
           <option value="" disabled hidden>
             Select a subject
           </option>
-          <option value="product-quotation">Product Quotation</option>
+          <option value={CONTACT_SUBJECT_QUOTE}>Product Quotation</option>
           <option value="technical-support">Technical Support</option>
           <option value="partnership">Partnership Inquiry</option>
           <option value="general">General Information</option>

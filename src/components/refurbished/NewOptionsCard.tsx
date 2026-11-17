@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ProductChoice } from "@/components/ProductChoice";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 type NewOption = { name: string; description: string | null; src: string | null; link: string | null };
@@ -159,27 +160,19 @@ export function NewOptionsCard({ options, stripId }: { options: NewOption[]; str
                     <span className="block truncate text-[11px] text-on-surface-variant">{o.description}</span>
                   )}
                 </span>
-                {o.link && (
-                  <span className="material-symbols-outlined text-base text-primary" aria-hidden>
-                    arrow_outward
-                  </span>
-                )}
+                <span className="material-symbols-outlined text-base text-primary" aria-hidden>
+                  chevron_right
+                </span>
               </>
             );
             return (
               <li key={`${o.name}-${i}`}>
-                {o.link ? (
-                  <a
-                    href={o.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-lg p-1 hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-primary"
-                  >
-                    {body}
-                  </a>
-                ) : (
-                  <div className="flex items-center gap-2 p-1">{body}</div>
-                )}
+                <ProductChoice
+                  product={{ name: o.name, desc: o.description, href: o.link }}
+                  className="flex items-center gap-2 rounded-lg p-1 hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {body}
+                </ProductChoice>
               </li>
             );
           })}
