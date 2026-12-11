@@ -1,12 +1,16 @@
 import type { NextConfig } from "next";
+import { tenantSiteBaseUrl } from "./src/lib/snapshot-schema";
 
 type RemotePatterns = NonNullable<NonNullable<NextConfig["images"]>["remotePatterns"]>;
 
 const isProd = process.env.NODE_ENV === "production";
 
-/** Published snapshot images live under `${PUBLIC_SITE_BASE_URL}/img/`. */
+/**
+ * Only this tenant's published images, `${PUBLIC_STORAGE_URL}/sites/${SITE_TENANT_ID}/img/**`, may be optimised by
+ * next/image: another tenant's folder on the same storage host is not allowed.
+ */
 function siteStoragePattern(): RemotePatterns {
-  const raw = process.env.PUBLIC_SITE_BASE_URL?.trim();
+  const raw = tenantSiteBaseUrl(process.env.PUBLIC_STORAGE_URL, process.env.SITE_TENANT_ID);
   if (!raw) return [];
   try {
     const url = new URL(raw);

@@ -3,20 +3,13 @@ import { cache } from "react";
 import type { RefurbishedBrand } from "@/components/refurbished/RefurbishedBrand";
 import { SITE_SNAPSHOT_TAG } from "./revalidate";
 import { DEFAULT_SITE_DETAILS, siteDetailsFrom, type SiteDetails } from "./site-details";
-import { parseLatestPointer, parseSnapshot, snapshotImageUrl, type SiteSnapshot } from "./snapshot-schema";
+import { parseLatestPointer, parseSnapshot, snapshotImageUrl, tenantSiteBaseUrl, type SiteSnapshot } from "./snapshot-schema";
 
 const REVALIDATE_SECONDS = 3600;
 
-/** PUBLIC_SITE_BASE_URL without trailing slash, or undefined when unset/not http(s). */
+/** This tenant's public folder (PUBLIC_STORAGE_URL/sites/SITE_TENANT_ID), or undefined when not configured. */
 export function siteBaseUrl(): string | undefined {
-  const raw = process.env.PUBLIC_SITE_BASE_URL?.trim();
-  if (!raw) return undefined;
-  try {
-    const { protocol } = new URL(raw);
-    return protocol === "https:" || protocol === "http:" ? raw.replace(/\/+$/, "") : undefined;
-  } catch {
-    return undefined;
-  }
+  return tenantSiteBaseUrl(process.env.PUBLIC_STORAGE_URL, process.env.SITE_TENANT_ID);
 }
 
 async function fetchJson(url: string): Promise<unknown> {
@@ -26,7 +19,7 @@ async function fetchJson(url: string): Promise<unknown> {
 }
 
 /**
- * Latest published snapshot, or null when PUBLIC_SITE_BASE_URL is unset; callers then render the
+ * Latest published snapshot, or null when the tenant folder is not configured; callers then render the
  * built-in content. When storage fails (unreachable, invalid JSON):
  * - during `next build` and in dev: null, so builds always succeed with the built-in content;
  * - at production runtime: throws, so Next keeps serving the last good ISR page instead of

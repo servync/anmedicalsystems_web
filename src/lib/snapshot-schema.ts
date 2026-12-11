@@ -156,13 +156,15 @@ const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const COUNT_FACT = /^[0-9][0-9,]{0,9}\+?$/;
 
 /** Hosts each link may point to (the host itself or any subdomain), per the publishing contract. */
-const LINK_HOSTS: Record<SocialNetwork | "map", readonly string[]> = {
+const LINK_HOSTS: Record<SocialNetwork | "map" | "catalog", readonly string[]> = {
   facebook: ["facebook.com"],
   instagram: ["instagram.com"],
   linkedin: ["linkedin.com"],
   youtube: ["youtube.com", "youtu.be"],
   x: ["x.com", "twitter.com"],
   map: ["google.com", "goo.gl", "maps.app.goo.gl"],
+  // Same allowlist Servync enforces for this site (WebsitePublishing:Sites[anms]:AllowedLinkHosts).
+  catalog: ["samsunghealthcare.com"],
 };
 const IMAGE_PATH = /^img\/[A-Za-z0-9_-]{1,128}\.webp$/;
 const SNAPSHOT_PATH = /^snapshots\/[A-Za-z0-9_-]{1,64}\.json$/;
@@ -185,15 +187,6 @@ function int(v: unknown): number | null {
 
 function imagePath(v: unknown): string | null {
   return typeof v === "string" && IMAGE_PATH.test(v) ? v : null;
-}
-
-function httpsLink(v: unknown): string | null {
-  if (typeof v !== "string") return null;
-  try {
-    return new URL(v).protocol === "https:" ? v : null;
-  } catch {
-    return null;
-  }
 }
 
 /** https link on one of the allowed hosts (or a subdomain), with no user-info; else null. */
@@ -257,7 +250,7 @@ function parseCatalogItem(raw: unknown): SnapshotCatalogItem | null {
     name,
     description: text(raw.description) ?? "",
     image: imagePath(raw.image),
-    link: httpsLink(raw.link),
+    link: allowedLink(raw.link, LINK_HOSTS.catalog),
     line: l,
     series,
     sortOrder: int(raw.sortOrder) ?? 0,
@@ -492,6 +485,27 @@ export function parseSnapshot(raw: unknown): SiteSnapshot | null {
     },
     site: parseSite(raw.site),
   };
+}
+
+const TENANT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * This website's own folder in public storage: `${storageUrl}/sites/${tenantId}`, the folder Servync publishes
+ * the tenant's snapshot and images to. The tenant id comes from this deployment's env only (the site reads, never
+ * writes), and must be a GUID, so no value can point the site at another path. Undefined when either part is
+ * unset or invalid; callers then render the built-in content.
+ */
+export function tenantSiteBaseUrl(storageUrl: string | undefined, tenantId: string | undefined): string | undefined {
+  const raw = storageUrl?.trim();
+  const id = tenantId?.trim();
+  if (!raw || !id || !TENANT_ID.test(id)) return undefined;
+  try {
+    const url = new URL(raw);
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.username || url.password || url.search) return undefined;
+  } catch {
+    return undefined;
+  }
+  return `${raw.replace(/\/+$/, "")}/sites/${id.toLowerCase()}`;
 }
 
 /** Absolute URL for a snapshot image path (`img/<hash>.webp`), or null when either part is unusable. */

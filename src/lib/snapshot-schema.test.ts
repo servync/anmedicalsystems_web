@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatInr, parseLatestPointer, parseSnapshot, snapshotImageUrl } from "./snapshot-schema";
+import { formatInr, parseLatestPointer, parseSnapshot, snapshotImageUrl, tenantSiteBaseUrl } from "./snapshot-schema";
 
 const IMG_A = `img/${"a".repeat(64)}.webp`;
 const IMG_B = `img/${"b".repeat(64)}.webp`;
@@ -142,12 +142,20 @@ describe("parseSnapshot", () => {
         catalog: [
           catalogItem({ id: 1, image: "../etc/passwd", link: "javascript:alert(1)" }),
           catalogItem({ id: 2, image: null, link: "http://samsunghealthcare.com/x" }),
+          catalogItem({ id: 3, image: null, link: "https://evil.example.com/x" }),
+          catalogItem({ id: 4, image: null, link: "https://user@samsunghealthcare.com/x" }),
+          catalogItem({ id: 5, image: null, link: "https://samsunghealthcare.com.evil.com/x" }),
+          catalogItem({ id: 6, image: null, link: "https://www.samsunghealthcare.com/x" }),
         ],
       }),
     );
     expect(s?.catalog.map((c) => [c.image, c.link])).toEqual([
       [null, null],
       [null, null],
+      [null, null],
+      [null, null],
+      [null, null],
+      [null, "https://www.samsunghealthcare.com/x"],
     ]);
   });
 
@@ -266,6 +274,14 @@ describe("snapshotImageUrl", () => {
   it("joins the base URL and a valid image path", () => {
     expect(snapshotImageUrl("https://cdn.example.com/site/", IMG_A)).toBe(`https://cdn.example.com/site/${IMG_A}`);
     expect(snapshotImageUrl("http://localhost:5000/site", IMG_A)).toBe(`http://localhost:5000/site/${IMG_A}`);
+    // Per-company site folder (sites/<SiteKey>) used by Servync's multi-company publishing.
+    expect(snapshotImageUrl("https://cdn.example.com/sites/anms", IMG_A)).toBe(`https://cdn.example.com/sites/anms/${IMG_A}`);
+  });
+
+  it("never lets an image path climb out of the tenant folder", () => {
+    const site = `https://cdn.example.com/sites/${TENANT_A}`;
+    expect(snapshotImageUrl(site, `img/../../${TENANT_B}/img/${"a".repeat(64)}.webp`)).toBeNull();
+    expect(snapshotImageUrl(site, `../${TENANT_B}/latest.json`)).toBeNull();
   });
 
   it("returns null for an invalid path or base", () => {
@@ -273,6 +289,43 @@ describe("snapshotImageUrl", () => {
     expect(snapshotImageUrl("https://cdn.example.com", null)).toBeNull();
     expect(snapshotImageUrl("", IMG_A)).toBeNull();
     expect(snapshotImageUrl(undefined, IMG_A)).toBeNull();
+  });
+});
+
+const TENANT_A = "86f0b6da-a8ae-48b8-86b4-b31888584296";
+const TENANT_B = "d065e24d-82da-45ec-8991-d05591a236a5";
+
+describe("tenantSiteBaseUrl", () => {
+  it("is the tenant's own folder in public storage", () => {
+    expect(tenantSiteBaseUrl("http://localhost:5000/site", TENANT_A)).toBe(`http://localhost:5000/site/sites/${TENANT_A}`);
+    expect(tenantSiteBaseUrl("https://acct.blob.core.windows.net/public/", ` ${TENANT_A.toUpperCase()} `)).toBe(
+      `https://acct.blob.core.windows.net/public/sites/${TENANT_A}`, // trimmed + lowercased, as Servync writes it
+    );
+  });
+
+  it("gives two tenants different folders", () => {
+    expect(tenantSiteBaseUrl("https://cdn.example.com", TENANT_A)).not.toBe(tenantSiteBaseUrl("https://cdn.example.com", TENANT_B));
+  });
+
+  it.each([
+    ["not a guid", "anms"],
+    ["path traversal", `../${TENANT_B}`],
+    ["two segments", `${TENANT_A}/../${TENANT_B}`],
+    ["guid plus suffix", `${TENANT_A}x`],
+    ["empty", ""],
+    ["missing", undefined],
+  ])("refuses a tenant id that is %s", (_, id) => {
+    expect(tenantSiteBaseUrl("https://cdn.example.com", id)).toBeUndefined();
+  });
+
+  it.each([
+    ["missing", undefined],
+    ["not a url", "cdn.example.com"],
+    ["javascript", "javascript:alert(1)"],
+    ["with credentials", "https://user:pw@cdn.example.com"],
+    ["with a query", "https://cdn.example.com/?sv=token"],
+  ])("refuses a storage url that is %s", (_, url) => {
+    expect(tenantSiteBaseUrl(url, TENANT_A)).toBeUndefined();
   });
 });
 
