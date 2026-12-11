@@ -44,16 +44,18 @@ function group<T extends { id: string; tabLabel: string }>(
     .filter((tab) => tab.items.length > 0);
 }
 
-/** null when the snapshot has no catalogue, so the page keeps the built-in one. */
+/** null when the snapshot has no catalogue, so the page keeps the built-in one. A line with nothing published keeps its built-in catalogue. */
 export function catalogFromSnapshot(
   snapshot: SiteSnapshot,
   baseUrl: string | undefined,
 ): { ultrasound: UltrasoundSeries[]; digitalRadiography: DigitalRadiographySeries[] } | null {
   if (snapshot.catalog.length === 0) return null;
   const byLine = (line: SnapshotCatalogItem["line"]) => snapshot.catalog.filter((c) => c.line === line);
+  const ultrasound = group(ultrasoundCatalog, byLine("Ultrasound"), baseUrl);
+  const digitalRadiography = group(digitalRadiographyCatalog, byLine("DigitalRadiography"), baseUrl);
   return {
-    ultrasound: group(ultrasoundCatalog, byLine("Ultrasound"), baseUrl),
-    digitalRadiography: group(digitalRadiographyCatalog, byLine("DigitalRadiography"), baseUrl),
+    ultrasound: ultrasound.length ? ultrasound : ultrasoundCatalog,
+    digitalRadiography: digitalRadiography.length ? digitalRadiography : digitalRadiographyCatalog,
   };
 }
 

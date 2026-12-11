@@ -12,6 +12,7 @@ import {
   unitSummary,
 } from "./site-content";
 import { parseSnapshot, type SiteSnapshot } from "./snapshot-schema";
+import { digitalRadiographyCatalog } from "@/app/products/product-catalog-data";
 
 const BASE = "https://cdn.example.com/site";
 const IMG = `img/${"c".repeat(64)}.webp`;
@@ -67,6 +68,14 @@ describe("catalogFromSnapshot", () => {
       { name: "Item 1", desc: "Desc 1", img: `${BASE}/${IMG}`, href: "https://samsunghealthcare.com/1" },
       { name: "Item 2", desc: "Desc 2", img: null, href: null },
     ]);
+  });
+});
+
+describe("catalogFromSnapshot fallback", () => {
+  it("keeps the built-in catalogue for a line with nothing published", () => {
+    const result = catalogFromSnapshot(snap({ catalog: [item(1, "Ultrasound", "v")] }), BASE);
+    expect(result?.ultrasound.map((s) => s.id)).toEqual(["v"]);
+    expect(result?.digitalRadiography).toBe(digitalRadiographyCatalog);
   });
 });
 

@@ -88,7 +88,8 @@ function fromSite(site: SnapshotSite): SiteDetails {
     emails: site.emails.map((e) => emailEntry(e.label, e.address)),
     offices: site.offices,
     hours: site.hours,
-    social: site.social,
+    // No social link published at all → keep the built-in ones rather than dropping them from the live site.
+    social: Object.values(site.social).some(Boolean) ? site.social : builtInDetails().social,
     facts: {
       foundedYear: facts.foundedYear,
       since: `Since ${facts.foundedYear}`,
@@ -101,7 +102,7 @@ function fromSite(site: SnapshotSite): SiteDetails {
   };
 }
 
-/** The published record is authoritative (empty optional fields stay empty); no record → built-in values. */
+/** The published record replaces the built-in values (no record → built-in); with no social link at all, the built-in links stay. */
 export function siteDetailsFrom(snapshot: SiteSnapshot | null): SiteDetails {
   return snapshot?.site ? fromSite(snapshot.site) : builtInDetails();
 }
