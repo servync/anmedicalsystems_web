@@ -508,10 +508,14 @@ export function tenantSiteBaseUrl(storageUrl: string | undefined, tenantId: stri
   return `${raw.replace(/\/+$/, "")}/sites/${id.toLowerCase()}`;
 }
 
-/** Absolute URL for a snapshot image path (`img/<hash>.webp`), or null when either part is unusable. */
+/**
+ * Same-origin URL for a snapshot image path (`img/<hash>.webp`): `/site-img/<hash>.webp`, served by
+ * app/site-img/[file]/route.ts, which fetches it from storage on the server. The storage host and tenant id never
+ * reach the browser. Null when storage is not configured (`baseUrl` unset) or the path is not a valid image path.
+ */
 export function snapshotImageUrl(baseUrl: string | undefined, path: string | null | undefined): string | null {
   if (!baseUrl || !path || !IMAGE_PATH.test(path)) return null;
-  return `${baseUrl.replace(/\/+$/, "")}/${path}`;
+  return `/site-img/${path.slice("img/".length)}`;
 }
 
 const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });

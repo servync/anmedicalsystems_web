@@ -271,11 +271,12 @@ describe("parseSnapshot", () => {
 });
 
 describe("snapshotImageUrl", () => {
-  it("joins the base URL and a valid image path", () => {
-    expect(snapshotImageUrl("https://cdn.example.com/site/", IMG_A)).toBe(`https://cdn.example.com/site/${IMG_A}`);
-    expect(snapshotImageUrl("http://localhost:5000/site", IMG_A)).toBe(`http://localhost:5000/site/${IMG_A}`);
-    // Per-company site folder (sites/<SiteKey>) used by Servync's multi-company publishing.
-    expect(snapshotImageUrl("https://cdn.example.com/sites/anms", IMG_A)).toBe(`https://cdn.example.com/sites/anms/${IMG_A}`);
+  it("is a same-origin /site-img URL that never shows the storage host or tenant folder", () => {
+    const base = `https://acct.blob.core.windows.net/public/sites/${TENANT_A}`;
+    const url = snapshotImageUrl(base, IMG_A);
+    expect(url).toBe(`/site-img/${"a".repeat(64)}.webp`);
+    expect(url).not.toContain(TENANT_A);
+    expect(url).not.toContain("blob.core.windows.net");
   });
 
   it("never lets an image path climb out of the tenant folder", () => {

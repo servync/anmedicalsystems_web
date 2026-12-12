@@ -65,7 +65,7 @@ describe("catalogFromSnapshot", () => {
       BASE,
     );
     expect(result?.ultrasound[0].items).toEqual([
-      { name: "Item 1", desc: "Desc 1", img: `${BASE}/${IMG}`, href: "https://samsunghealthcare.com/1" },
+      { name: "Item 1", desc: "Desc 1", img: `/site-img/${IMG.slice("img/".length)}`, href: "https://samsunghealthcare.com/1" },
       { name: "Item 2", desc: "Desc 2", img: null, href: null },
     ]);
   });

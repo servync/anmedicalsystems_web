@@ -1,33 +1,6 @@
 import type { NextConfig } from "next";
-import { tenantSiteBaseUrl } from "./src/lib/snapshot-schema";
-
-type RemotePatterns = NonNullable<NonNullable<NextConfig["images"]>["remotePatterns"]>;
 
 const isProd = process.env.NODE_ENV === "production";
-
-/**
- * Only this tenant's published images, `${PUBLIC_STORAGE_URL}/sites/${SITE_TENANT_ID}/img/**`, may be optimised by
- * next/image: another tenant's folder on the same storage host is not allowed.
- */
-function siteStoragePattern(): RemotePatterns {
-  const raw = tenantSiteBaseUrl(process.env.PUBLIC_STORAGE_URL, process.env.SITE_TENANT_ID);
-  if (!raw) return [];
-  try {
-    const url = new URL(raw);
-    if (url.protocol !== "https:" && url.protocol !== "http:") return [];
-    return [
-      {
-        protocol: url.protocol === "https:" ? "https" : "http",
-        hostname: url.hostname,
-        port: url.port,
-        pathname: `${url.pathname.replace(/\/+$/, "")}/img/**`,
-        search: "",
-      },
-    ];
-  } catch {
-    return [];
-  }
-}
 
 // Next.js needs inline scripts (hydration data) and inline styles, so script/style keep 'unsafe-inline'.
 // va.vercel-scripts.com: Vercel Analytics / Speed Insights debug scripts outside Vercel production.
@@ -64,14 +37,12 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 1080, 1920],
     imageSizes: [32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
-    // Dev storage is http://localhost:5000/site; never allow private-network image fetches in production.
-    dangerouslyAllowLocalIP: !isProd,
+    // Published Servync images are same-origin (/site-img/…, proxied on the server), so storage is not listed here.
     remotePatterns: [
       {
         protocol: "https",
         hostname: "samsunghealthcare.com",
       },
-      ...siteStoragePattern(),
     ],
   },
   async headers() {
