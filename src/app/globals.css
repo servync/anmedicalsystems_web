@@ -72,6 +72,14 @@
   }
 }
 
+/* Unlayered so it beats the footer's padding utility: keep the footer clear of the
+   phone sticky call/enquire bar on the refurbished unit page. */
+@media (max-width: 767px) {
+  body:has([data-sticky-bar]) > footer {
+    padding-bottom: 7.5rem;
+  }
+}
+
 @layer utilities {
   .glass-header {
     background: rgba(255, 255, 255, 0.9);
@@ -86,6 +94,23 @@
   .gallery-animate {
     display: flex;
     animation: slide-gallery 20s infinite ease-in-out;
+  }
+}
+
+/* New-options card on the refurbished unit page: slides in once from the right. */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(1.5rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@layer utilities {
+  .animate-slide-in-right {
+    animation: slide-in-right 320ms ease-out both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-slide-in-right {
+      animation: none;
+    }
   }
 }
 

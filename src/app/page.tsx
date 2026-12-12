@@ -5,7 +5,12 @@ import { SeriesFeatureCard } from '@/components/home/SeriesFeatureCard';
 import { PageSection, SectionContainer, sectionY } from '@/components/layout/PageSection';
 import { IconFeatureColumn } from '@/components/ui/IconFeatureColumn';
 import { IconTextCard } from '@/components/ui/IconTextCard';
+import { BrandLogo, brandText } from '@/components/refurbished/RefurbishedBrand';
+import { RefurbishedCard } from '@/components/refurbished/RefurbishedCard';
 import { cn } from '@/lib/cn';
+import { DEFAULT_MISSION, DEFAULT_VISION, refurbishedCardData } from '@/lib/site-content';
+import { siteDetailsFrom, type SiteDetails } from '@/lib/site-details';
+import { getRefurbishedBrand, getSiteSnapshot, siteBaseUrl, siteImageUrl } from '@/lib/site-snapshot';
 import { COMPANY_NAME } from '@/constants';
 
 const Gallery = dynamic(() => import('@/components/Gallery/Gallery'), {
@@ -14,7 +19,56 @@ const Gallery = dynamic(() => import('@/components/Gallery/Gallery'), {
   ),
 });
 
-export default function Home() {
+/** Built-in company numbers, filled from Site details (a partner rank left empty drops its card). */
+function defaultStats(facts: SiteDetails['facts']) {
+  return [
+    { value: facts.years, label: 'Years of Excellence' },
+    { value: facts.installations, label: 'Healthcare Institutions' },
+    { value: facts.team, label: 'Dedicated Professionals' },
+    ...(facts.partnerRank ? [{ value: facts.partnerRank, label: 'Samsung Partner' }] : []),
+  ];
+}
+
+const STATS_GRID_COLS: Record<number, string> = {
+  1: 'md:grid-cols-1',
+  2: 'md:grid-cols-2',
+  3: 'md:grid-cols-3',
+  4: 'md:grid-cols-4',
+  5: 'md:grid-cols-5',
+  6: 'md:grid-cols-6',
+};
+
+const BUY_LINKS = [
+  {
+    href: '/products',
+    icon: 'add_box',
+    title: 'Buy New Equipment',
+    text: 'Samsung ultrasound and digital radiography.',
+  },
+  {
+    href: '/refurbished',
+    icon: 'autorenew',
+    title: 'Buy Refurbished Equipment',
+    text: 'Verified refurbished systems, available now.',
+  },
+];
+
+export default async function Home() {
+  const snapshot = await getSiteSnapshot();
+  const home = snapshot?.pages.home ?? null;
+  const brand = await getRefurbishedBrand();
+  const baseUrl = siteBaseUrl();
+  const heroImage = siteImageUrl(home?.heroImage);
+  const { facts } = siteDetailsFrom(snapshot);
+  const stats = home?.stats.length ? home.stats : defaultStats(facts);
+  const gallery = home?.gallery.flatMap((g, i) => {
+    const src = siteImageUrl(g.image);
+    return src ? [{ id: i, src, alt: g.caption ?? `${COMPANY_NAME} Gallery` }] : [];
+  });
+  const refurbished = snapshot
+    ? snapshot.refurbished.slice(0, 3).map((u) => refurbishedCardData(snapshot, u, baseUrl))
+    : [];
+
   return (
     <>
       <PageSection className="grad-l-to-r">
@@ -22,13 +76,14 @@ export default function Home() {
           <div className="mb-10 grid items-center gap-8 md:mb-16 md:gap-12 md:grid-cols-2">
             <div className="z-10 min-w-0">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary/5 px-4 py-2 font-label text-sm font-bold uppercase tracking-wider text-primary md:mb-6">
-                Since 2015
+                {facts.since}
               </div>
               <h1 className="mb-5 font-headline text-3xl font-extrabold leading-[1.1] text-primary md:mb-6 md:text-5xl lg:text-6xl">
-                Trusted Samsung Medical Equipment Distribution Partner
+                {home?.headline ?? 'Trusted Samsung Medical Equipment Distribution Partner'}
               </h1>
               <p className="mb-6 max-w-xl text-base leading-relaxed text-on-surface-variant md:mb-8 md:text-lg">
-                We provide cutting-edge Samsung diagnostic solutions and premium medical equipment to healthcare institutions across India, ensuring precision and reliability in every clinical setting.
+                {home?.description ??
+                  'We provide cutting-edge Samsung diagnostic solutions and premium medical equipment to healthcare institutions across India, ensuring precision and reliability in every clinical setting.'}
               </p>
               <div className="mb-8 flex flex-wrap gap-3 md:gap-4">
                 <Link
@@ -47,8 +102,8 @@ export default function Home() {
             </div>
             <div className="relative flex aspect-video min-w-0 items-center justify-center md:aspect-square lg:aspect-[4/3]">
               <Image
-                src="/images/hero-equipment.jpg"
-                alt="Samsung Mobile X-Ray Equipment"
+                src={heroImage ?? '/images/hero-equipment.jpg'}
+                alt={heroImage ? `Medical equipment from ${COMPANY_NAME}` : 'Samsung Mobile X-Ray Equipment'}
                 fill
                 className="object-contain mix-blend-multiply mix-blend-darken"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 42vw"
@@ -58,36 +113,44 @@ export default function Home() {
               />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3 border-t border-primary/10 pt-6 text-center md:grid-cols-4 md:gap-8 md:pt-8">
-            <div>
-              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">11+</div>
-              <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
-                Years of Excellence
+          <div className="mb-8 grid gap-3 sm:grid-cols-2 md:mb-10 md:gap-4">
+            {BUY_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="group flex min-h-11 items-center gap-4 rounded-xl border border-outline-variant/30 bg-white/80 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary">
+                  <span className="material-symbols-outlined text-xl" aria-hidden>
+                    {link.icon}
+                  </span>
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-bold text-primary">{link.title}</span>
+                  <span className="block text-sm text-on-surface-variant">{link.text}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div
+            className={cn(
+              'grid grid-cols-2 gap-3 border-t border-primary/10 pt-6 text-center md:gap-8 md:pt-8',
+              STATS_GRID_COLS[stats.length],
+            )}
+          >
+            {stats.map((stat, i) => (
+              <div key={i}>
+                <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">{stat.value}</div>
+                <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
+                  {stat.label}
+                </div>
               </div>
-            </div>
-            <div>
-              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">800+</div>
-              <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
-                Healthcare Institutions
-              </div>
-            </div>
-            <div>
-              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">35+</div>
-              <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
-                Dedicated Professionals
-              </div>
-            </div>
-            <div>
-              <div className="font-headline mb-1 text-2xl font-extrabold text-primary md:text-3xl">#1</div>
-              <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
-                Samsung Partner
-              </div>
-            </div>
+            ))}
           </div>
         </SectionContainer>
       </PageSection>
 
-      <Gallery />
+      <Gallery items={gallery?.length ? gallery : undefined} />
 
       <PageSection className={cn('border-b border-slate-50 bg-white', sectionY.compact)}>
         <SectionContainer>
@@ -96,19 +159,23 @@ export default function Home() {
               icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="visibility">visibility</span>}
               title="Our Vision"
             >
-              To establish {COMPANY_NAME} as a nationally recognized leader in healthcare technology, known for innovation, trust, and excellence in medical equipment solutions.
+              {home?.vision ?? DEFAULT_VISION}
             </IconTextCard>
             <IconTextCard
               icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="rocket_launch">rocket_launch</span>}
               title="Our Mission"
             >
-              To empower healthcare providers with cutting-edge diagnostic technology while maintaining the highest standards of service, integrity, and customer satisfaction
+              {home?.mission ?? DEFAULT_MISSION}
             </IconTextCard>
             <IconTextCard
               icon={<span className="material-symbols-outlined text-2xl md:text-[28px]" data-icon="fitness_center">fitness_center</span>}
               title="Our Strength"
             >
-              With a dedicated team of over 35+ professionals and a client base exceeding 800+ institutions, {COMPANY_NAME} stands on the pillars of trust, service excellence, and consistent growth
+              {home?.strength ?? (
+                <>
+                  With a dedicated team of over {facts.team} professionals and a client base exceeding {facts.installations} institutions, {COMPANY_NAME} stands on the pillars of trust, service excellence, and consistent growth
+                </>
+              )}
             </IconTextCard>
           </div>
         </SectionContainer>
@@ -177,6 +244,41 @@ export default function Home() {
         </SectionContainer>
       </PageSection>
 
+      {refurbished.length > 0 && (
+        <PageSection className={cn('grad-l-to-r', sectionY.default)}>
+          <SectionContainer variant="wideInner">
+            <div className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end md:gap-8">
+              <div className="max-w-2xl min-w-0">
+                <BrandLogo brand={brand} className="mb-4 h-12 md:h-14" />
+                <h2 className="mb-4 font-headline text-3xl font-bold text-primary md:mb-6 md:text-5xl">
+                  {brandText(brand.name, 'Refurbished Equipment')}
+                </h2>
+                <p className="text-base text-on-surface-variant md:text-xl">
+                  Verified refurbished systems with warranty, AMC or CMC, available now.
+                </p>
+              </div>
+              <Link
+                href="/refurbished"
+                className="group flex min-h-11 shrink-0 items-center gap-2 font-bold text-primary transition-opacity hover:opacity-80"
+              >
+                <span>View all refurbished</span>
+                <span
+                  className="material-symbols-outlined transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                  aria-hidden
+                >
+                  arrow_outward
+                </span>
+              </Link>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 md:gap-10">
+              {refurbished.map((unit) => (
+                <RefurbishedCard key={unit.slug} unit={unit} brandName={brand.name} />
+              ))}
+            </div>
+          </SectionContainer>
+        </PageSection>
+      )}
+
       <PageSection className={cn('bg-white', sectionY.compact)}>
         <SectionContainer>
           <div className="mb-12 text-center md:mb-20">
@@ -232,7 +334,7 @@ export default function Home() {
                     check
                   </span>
                 </div>
-                <span className="font-medium text-primary">11+ Years of Industry Experience</span>
+                <span className="font-medium text-primary">{facts.years} Years of Industry Experience</span>
               </div>
               <div className="flex items-center gap-3 md:gap-4">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 md:h-8 md:w-8">

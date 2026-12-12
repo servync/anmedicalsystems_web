@@ -2,10 +2,11 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { CONTACT_SUBJECT_JOB_APPLY } from "@/lib/contactApply";
+import { CONTACT_SUBJECT_JOB_APPLY, CONTACT_SUBJECT_QUOTE, contactPrefill } from "@/lib/contactApply";
+import { submitToWeb3Forms } from "@/lib/web3forms";
 
 const SUBJECT_VALUES = [
-  "product-quotation",
+  CONTACT_SUBJECT_QUOTE,
   "technical-support",
   "partnership",
   "general",
@@ -15,14 +16,12 @@ const SUBJECT_VALUES = [
 type SubjectValue = (typeof SUBJECT_VALUES)[number] | "";
 
 const SUBJECT_LABELS: Record<Exclude<SubjectValue, "">, string> = {
-  "product-quotation": "Product Quotation",
+  [CONTACT_SUBJECT_QUOTE]: "Product Quotation",
   "technical-support": "Technical Support",
   partnership: "Partnership Inquiry",
   general: "General Information",
   [CONTACT_SUBJECT_JOB_APPLY]: "Job Apply",
 };
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 
 function isSubjectValue(v: string | null): v is SubjectValue {
   return v !== null && (SUBJECT_VALUES as readonly string[]).includes(v);
@@ -32,6 +31,8 @@ export function ContactForm() {
   const searchParams = useSearchParams();
   const subjectQ = searchParams.get("subject");
   const roleQ = searchParams.get("role");
+  const productQ = searchParams.get("product");
+  const detailsQ = searchParams.get("details");
 
   const [subject, setSubject] = useState<SubjectValue>("");
   const [details, setDetails] = useState("");
@@ -47,12 +48,8 @@ export function ContactForm() {
       setSubject("");
     }
 
-    if (subjectQ === CONTACT_SUBJECT_JOB_APPLY && roleQ) {
-      setDetails(`I am applying for: ${roleQ}\n\n`);
-      return;
-    }
-    setDetails("");
-  }, [subjectQ, roleQ]);
+    setDetails(contactPrefill(subjectQ, roleQ, productQ, detailsQ));
+  }, [subjectQ, roleQ, productQ, detailsQ]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,12 +59,6 @@ export function ContactForm() {
     if (hasSubmittedSuccessfully) {
       setStatusType("error");
       setStatusMessage("This inquiry is already submitted. Edit any field to submit again.");
-      return;
-    }
-
-    if (!WEB3FORMS_ACCESS_KEY) {
-      setStatusType("error");
-      setStatusMessage("Missing NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY in environment.");
       return;
     }
 
@@ -85,7 +76,6 @@ export function ContactForm() {
       return;
     }
 
-    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
     if (subject) {
       formData.append("subject", SUBJECT_LABELS[subject]);
     }
@@ -95,27 +85,9 @@ export function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const payload = Object.fromEntries(formData.entries());
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      const raw = await response.text();
-      let data: { success?: boolean; message?: string } = {};
-      try {
-        data = JSON.parse(raw) as { success?: boolean; message?: string };
-      } catch {
-        data = {
-          success: false,
-          message: "Unexpected response from Web3Forms.",
-        };
-      }
+      const data = await submitToWeb3Forms(formData);
 
-      if (response.ok && data.success) {
+      if (data.success) {
         setStatusType("success");
         setStatusMessage("Your inquiry has been sent successfully.");
         console.log("Your inquiry has been sent successfully.");
@@ -127,11 +99,7 @@ export function ContactForm() {
         } else {
           setSubject("");
         }
-        if (subjectQ === CONTACT_SUBJECT_JOB_APPLY && roleQ) {
-          setDetails(`I am applying for: ${roleQ}\n\n`);
-        } else {
-          setDetails("");
-        }
+        setDetails(contactPrefill(subjectQ, roleQ, productQ, detailsQ));
         return;
       }
 
@@ -213,7 +181,7 @@ export function ContactForm() {
           <option value="" disabled hidden>
             Select a subject
           </option>
-          <option value="product-quotation">Product Quotation</option>
+          <option value={CONTACT_SUBJECT_QUOTE}>Product Quotation</option>
           <option value="technical-support">Technical Support</option>
           <option value="partnership">Partnership Inquiry</option>
           <option value="general">General Information</option>

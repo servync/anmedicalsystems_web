@@ -5,14 +5,21 @@ import { careersOpenings } from "@/data/careersOpenings";
 import { JobOpeningCard } from "@/components/careers/JobOpeningCard";
 import { contactJobApplyUrl } from "@/lib/contactApply";
 import { COMPANY_NAME } from "@/constants";
+import { careerOpeningsFromSnapshot } from "@/lib/site-content";
+import { getSiteSnapshot, siteImageUrl } from "@/lib/site-snapshot";
 
-export default function Careers() {
+export default async function Careers() {
+  const snapshot = await getSiteSnapshot();
+  const page = snapshot?.pages.careers ?? null;
+  const openings = snapshot ? careerOpeningsFromSnapshot(snapshot) : careersOpenings;
+  const heroImage = siteImageUrl(page?.heroImage);
+
   return (
     <>
       <section className="relative min-h-[420px] md:h-[500px] md:min-h-0 py-14 md:py-0 flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/careers_hero.jpg"
+            src={heroImage ?? "/images/careers_hero.jpg"}
             alt="Professional Medical Office Workspace"
             fill
             className="object-cover grayscale-[10%]"
@@ -24,10 +31,19 @@ export default function Careers() {
         <SectionContainer className="relative z-10">
           <div className="max-w-2xl">
             <span className="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold mb-4 md:mb-6 tracking-widest uppercase">Join the Authority</span>
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-4 md:mb-6 leading-tight tracking-tighter">Innovate the Future of <span className="text-secondary-fixed">Clinical Precision</span></h1>
-            <p className="text-base md:text-lg text-primary-fixed leading-relaxed mb-6 md:mb-8">At <strong>{COMPANY_NAME}</strong>, we provide a platform for individuals to grow, learn, and build long-term
-              careers. We value dedication, performance, and innovation, offering opportunities across sales,
-              service, and administrative roles.</p>
+            {page ? (
+              <>
+                <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-4 md:mb-6 leading-tight tracking-tighter">{page.headline}</h1>
+                <p className="text-base md:text-lg text-primary-fixed leading-relaxed mb-6 md:mb-8 whitespace-pre-line">{page.description}</p>
+              </>
+            ) : (
+              <>
+                <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-4 md:mb-6 leading-tight tracking-tighter">Innovate the Future of <span className="text-secondary-fixed">Clinical Precision</span></h1>
+                <p className="text-base md:text-lg text-primary-fixed leading-relaxed mb-6 md:mb-8">At <strong>{COMPANY_NAME}</strong>, we provide a platform for individuals to grow, learn, and build long-term
+                  careers. We value dedication, performance, and innovation, offering opportunities across sales,
+                  service, and administrative roles.</p>
+              </>
+            )}
             <div>
               <Link
                 className="bg-white text-primary px-8 py-4 rounded-md font-bold text-sm hover:bg-surface-container-low transition-all inline-flex items-center justify-center cursor-pointer no-underline w-full sm:w-auto max-w-xs"
@@ -49,11 +65,17 @@ export default function Careers() {
               Administration and sales roles supporting ultrasound and radiology equipment across Uttar Pradesh.
             </p>
           </div>
-          <div className="space-y-4">
-            {careersOpenings.map((job) => (
-              <JobOpeningCard key={job.id} job={job} />
-            ))}
-          </div>
+          {openings.length > 0 ? (
+            <div className="space-y-4">
+              {openings.map((job) => (
+                <JobOpeningCard key={job.id} job={job} />
+              ))}
+            </div>
+          ) : (
+            <p className="bg-surface-container-lowest p-5 md:p-8 rounded-xl text-on-surface-variant">
+              There are no open positions right now. You can still send us a general application.
+            </p>
+          )}
           <div className="mt-12 text-center">
             <p className="text-on-surface-variant mb-4">Interested in another role or a general application?</p>
             <a className="text-secondary font-bold hover:underline cursor-pointer" href={contactJobApplyUrl()}>

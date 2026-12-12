@@ -11,7 +11,9 @@ import {
 } from "react";
 import { COMPANY_NAME } from "@/constants";
 
-const GALLERY_DATA = [
+export type GalleryItem = { id: string | number; src: string; alt: string };
+
+const GALLERY_DATA: GalleryItem[] = [
   { id: 1, src: "/images/gallery/1_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
   { id: 2, src: "/images/gallery/2_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
   { id: 3, src: "/images/gallery/3_gallary.jpg", alt: `${COMPANY_NAME} Gallery` },
@@ -39,7 +41,7 @@ function useIsMobile() {
   return isMobile;
 }
 
-function MobileGalleryStrip() {
+function MobileGalleryStrip({ items }: { items: GalleryItem[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
@@ -111,11 +113,11 @@ function MobileGalleryStrip() {
   }, [activeIndex, scrollToIndex]);
 
   const goNext = useCallback(() => {
-    scrollToIndex(Math.min(GALLERY_DATA.length - 1, activeIndex + 1));
-  }, [activeIndex, scrollToIndex]);
+    scrollToIndex(Math.min(items.length - 1, activeIndex + 1));
+  }, [activeIndex, items.length, scrollToIndex]);
 
   const atStart = activeIndex <= 0;
-  const atEnd = activeIndex >= GALLERY_DATA.length - 1;
+  const atEnd = activeIndex >= items.length - 1;
 
   return (
     <>
@@ -137,7 +139,7 @@ function MobileGalleryStrip() {
           onScroll={scheduleUpdate}
         >
           <div ref={trackRef} className={styles.scrollContainerMobile}>
-            {GALLERY_DATA.map((item, index) => (
+            {items.map((item, index) => (
               <div
                 key={item.id}
                 className={`${styles.itemWrapper} ${styles.itemWrapperMobile}`}
@@ -168,13 +170,13 @@ function MobileGalleryStrip() {
         </button>
       </div>
       <div className={styles.dots} role="tablist" aria-label="Gallery slides">
-        {GALLERY_DATA.map((item, index) => (
+        {items.map((item, index) => (
           <button
             key={item.id}
             type="button"
             role="tab"
             aria-selected={index === activeIndex}
-            aria-label={`Photo ${index + 1} of ${GALLERY_DATA.length}`}
+            aria-label={`Photo ${index + 1} of ${items.length}`}
             className={`${styles.dot} ${index === activeIndex ? styles.dotActive : ""}`}
             onClick={() => scrollToIndex(index)}
           />
@@ -184,9 +186,9 @@ function MobileGalleryStrip() {
   );
 }
 
-export default function Gallery() {
+export default function Gallery({ items = GALLERY_DATA }: { items?: GalleryItem[] }) {
   const isMobile = useIsMobile();
-  const scrollItems = [...GALLERY_DATA, ...GALLERY_DATA];
+  const scrollItems = [...items, ...items];
 
   return (
     <section className={styles.gallerySection}>
@@ -196,7 +198,7 @@ export default function Gallery() {
       </div>
 
       {isMobile ? (
-        <MobileGalleryStrip />
+        <MobileGalleryStrip items={items} />
       ) : (
         <div className={styles.scrollWrapper}>
           <div className={styles.scrollContainer}>

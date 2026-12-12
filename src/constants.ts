@@ -1,1 +1,3 @@
 export const COMPANY_NAME = "A.N. MEDICAL SYSTEMS";
+export const COMPANY_PHONE_DISPLAY = "+91 82990 41126";
+export const COMPANY_PHONE_HREF = "tel:+918299041126";

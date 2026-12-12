@@ -1,8 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SectionContainer } from '@/components/layout/PageSection';
+import { getSiteSnapshot } from '@/lib/site-snapshot';
 
-export default function Services() {
+export default async function Services() {
+  // This page shows no snapshot content itself, but its footer does. Reading the snapshot here (getSiteSnapshot
+  // throws when storage fails at runtime) makes a failed ISR regeneration keep the last good page, footer
+  // included, instead of saving one with the built-in footer. See getSiteDetails in site-snapshot.ts.
+  await getSiteSnapshot();
   return (
     <>
       {/* Hero Section */}

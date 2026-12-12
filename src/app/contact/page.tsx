@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { SocialIcon, socialLinks } from "@/components/SocialIcon";
 import { COMPANY_NAME } from "@/constants";
+import { siteDetailsFrom } from "@/lib/site-details";
+import { getSiteSnapshot } from "@/lib/site-snapshot";
 
 function ContactFormFallback() {
   return (
@@ -21,7 +24,12 @@ function ContactFormFallback() {
   );
 }
 
-export default function Contact() {
+export default async function Contact() {
+  // getSiteSnapshot (not getSiteDetails) so a storage failure during regeneration keeps the last good page.
+  const details = siteDetailsFrom(await getSiteSnapshot());
+  const head = details.offices[0];
+  const social = socialLinks(details.social);
+
   return (
     <>
       <section className="relative py-12 md:py-24 px-4 md:px-6 overflow-hidden">
@@ -79,64 +87,90 @@ export default function Contact() {
                 <span className="material-symbols-outlined">location_on</span>
               </div>
               <h3 className="text-xl font-headline font-bold text-primary mb-4">Headquarters</h3>
-              <p className="text-on-surface-variant leading-relaxed mb-6">
-                {COMPANY_NAME}<br />
-                C-133 /A, sector-A Mahanagar,<br />
-                Behind Bhao Rao Devras Civil Hospital,<br />
-                Lucknow, Uttar Pradesh, India - 226006
+              <p className="text-on-surface-variant leading-relaxed mb-6 whitespace-pre-line break-words">
+                {COMPANY_NAME}
+                {"\n"}
+                {head.address}
               </p>
-              <a
-                className="text-secondary font-label font-semibold inline-flex items-center gap-2 hover:gap-3 transition-all cursor-pointer"
-                href="https://google.com/maps?q=26.8750954,80.9533903&z=17&hl=en"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Get Directions <span className="material-symbols-outlined text-sm">arrow_forward</span>
-              </a>
+              {head.mapUrl && (
+                <a
+                  className="text-secondary font-label font-semibold inline-flex items-center gap-2 hover:gap-3 transition-all cursor-pointer"
+                  href={head.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get Directions <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              )}
+              {details.hours && (
+                <p className="mt-4 flex items-start gap-2 text-sm text-on-surface-variant">
+                  <span className="material-symbols-outlined text-lg text-secondary" aria-hidden>
+                    schedule
+                  </span>
+                  <span className="break-words">{details.hours}</span>
+                </p>
+              )}
             </div>
 
             <div className="bg-primary text-white p-5 md:p-8 rounded-xl">
               <h3 className="text-xl font-headline font-bold mb-6">Direct Channels</h3>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <span className="material-symbols-outlined text-secondary-container">call</span>
-                  <div>
+                  <span className="material-symbols-outlined text-secondary-container" aria-hidden>call</span>
+                  <div className="min-w-0">
                     <p className="text-xs text-on-primary-container font-label uppercase">Support Hotlines</p>
-                    <a className="font-bold hover:underline cursor-pointer" href="tel:+918299041126">
-                      +91 82990 41126
-                    </a>
+                    <ul className="space-y-1">
+                      {details.phones.map((p) => (
+                        <li key={p.href}>
+                          {p.label && <span className="text-sm text-primary-fixed">{p.label}: </span>}
+                          <a className="font-bold hover:underline cursor-pointer" href={p.href}>
+                            {p.display}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
+                {details.whatsappHref && (
+                  <div className="flex items-start gap-4">
+                    <span className="material-symbols-outlined text-secondary-container" aria-hidden>chat</span>
+                    <div>
+                      <p className="text-xs text-on-primary-container font-label uppercase">WhatsApp</p>
+                      <a className="font-bold hover:underline cursor-pointer" href={details.whatsappHref} target="_blank" rel="noopener noreferrer">
+                        Message us on WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                )}
                 <div className="flex items-start gap-4">
-                  <span className="material-symbols-outlined text-secondary-container">mail</span>
-                  <div>
+                  <span className="material-symbols-outlined text-secondary-container" aria-hidden>mail</span>
+                  <div className="min-w-0">
                     <p className="text-xs text-on-primary-container font-label uppercase">Email Us</p>
-                    <a
-                      className="font-bold hover:underline break-all cursor-pointer"
-                      href="https://mail.google.com/mail/?view=cm&fs=1&to=anmedicalsystems01@gmail.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      anmedicalsystems01@gmail.com
-                    </a>
+                    <ul className="space-y-1">
+                      {details.emails.map((e) => (
+                        <li key={e.address}>
+                          {e.label && <span className="text-sm text-primary-fixed">{e.label}: </span>}
+                          <a className="font-bold hover:underline break-all cursor-pointer" href={e.href}>
+                            {e.address}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-                <div className="flex items-start gap-4">
-                  <svg className="w-6 h-6 fill-secondary-container mt-1" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                  </svg>
-                  <div>
-                    <p className="text-xs text-on-primary-container font-label uppercase">Facebook</p>
-                    <a
-                      className="font-bold hover:underline cursor-pointer"
-                      href="https://www.facebook.com/anms01?rdid=Sf9ze4fMnW8UTeDZ&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DrGxt6sfL%2F#"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {COMPANY_NAME}
-                    </a>
+                {social.map((s) => (
+                  <div key={s.key} className="flex items-start gap-4">
+                    <span className="text-secondary-container mt-1">
+                      <SocialIcon network={s.key} className="w-6 h-6" />
+                    </span>
+                    <div>
+                      <p className="text-xs text-on-primary-container font-label uppercase">{s.label}</p>
+                      <a className="font-bold hover:underline cursor-pointer" href={s.href} target="_blank" rel="noopener noreferrer">
+                        {COMPANY_NAME}
+                      </a>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -159,7 +193,7 @@ export default function Contact() {
               </div>
               <div className="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-secondary">
                 <h4 className="font-headline font-bold text-primary mb-2">Regional Coverage?</h4>
-                <p className="text-sm text-on-surface-variant">We facilitate shipping and installation across Uttar Pradesh spanning 6 strategic divisions.</p>
+                <p className="text-sm text-on-surface-variant">We facilitate shipping and installation across Uttar Pradesh spanning {details.facts.offices} strategic divisions.</p>
               </div>
               <div className="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-secondary">
                 <h4 className="font-headline font-bold text-primary mb-2">Installation Support?</h4>
